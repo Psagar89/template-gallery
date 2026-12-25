@@ -122,7 +122,7 @@ footer{padding:38px 0 26px;text-align:center;color:var(--ink3);font-size:14px}
 
 <script>
 const T=[
-{n:"Shri Devnarayan Mandir",cat:"website booking",catLabel:"Temple / Mandir Website",d:"Mandir ki website — roz ke darshan-aarti samay (aaj ka din auto-select), LIVE agli aarti countdown, tyohar calendar, aur prasad/daan WhatsApp booking.",img:"photo-1561361513-2d000a50f0dc",url:"templates/temple/index.html",tag:"NEW TEMPLATE"},
+{n:"Shri Devnarayan Mandir",cat:"website booking",catLabel:"Temple / Mandir Website",d:"Mandir ki website — roz ke darshan-aarti samay (aaj ka din auto-select), LIVE agli aarti countdown, tyohar calendar, aur prasad/daan WhatsApp booking.",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Evening_ganga_aarti_at_varanasi_ghat_UP.jpg/1920px-Evening_ganga_aarti_at_varanasi_ghat_UP.jpg",url:"templates/temple/index.html",tag:"NEW TEMPLATE"},
 {n:"SweetOven Bakery",cat:"website shop",catLabel:"Bakery Website",d:"Bakery ki website — menu filter, cart me total ₹ ke saath, birthday cake WhatsApp order. Garma-garam design.",img:"photo-1578985545062-69928b1d9587",url:"templates/bakery/index.html",tag:"NEW TEMPLATE"},
 {n:"Rajwadi Jewels",cat:"website",catLabel:"Jewellery Showroom Website",d:"Premium dark-gold jewellery site — collections, BIS hallmark bharosa, aur live gold-rate calculator (24K/22K/18K).",img:"photo-1515562141207-7a88fb7ce338",url:"templates/jewellery/index.html",tag:"NEW TEMPLATE"},
 {n:"EternalKnots Wedding",cat:"website booking",catLabel:"Wedding Planner Website",d:"Wedding planner site — packages ₹1.5L–₹7L, real gallery, aur date-check form jo seedha WhatsApp par enquiry bhejta hai.",img:"photo-1519741497674-611481863552",url:"templates/wedding/index.html",tag:"NEW TEMPLATE"},
@@ -148,7 +148,7 @@ function apply(){
  const list=T.filter(t=>(curF==='all'||t.cat.split(' ').includes(curF))&&(t.n+' '+t.catLabel+' '+t.d).toLowerCase().includes(q));
  document.getElementById('none').style.display=list.length?'none':'block';
  document.getElementById('grid').innerHTML=list.map(t=>
- `<div class="tcard gl"><div class="thumb"><img src="https://images.unsplash.com/${t.img}?auto=format&fit=crop&w=900&q=80" alt="${t.n}" loading="lazy"><span class="tag ${t.tag==='NEW TEMPLATE'?'new':''}">${t.tag}</span></div>
+ `<div class="tcard gl"><div class="thumb"><img src="${t.img.startsWith('http') ? t.img : 'https://images.unsplash.com/' + t.img + '?auto=format&fit=crop&w=900&q=80'}" alt="${t.n}" loading="lazy"><span class="tag ${t.tag==='NEW TEMPLATE'?'new':''}">${t.tag}</span></div>
  <div class="body"><h3>${t.n}</h3><div class="cat">${t.catLabel}</div><p>${t.d}</p>
  <div class="row"><a class="btn" href="${t.url}" target="_blank" rel="noopener">👀 Live Preview →</a></div></div></div>`).join('');}
 document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');curF=b.dataset.f;apply();}));
