@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATRIX — Dot Matrix Dashboard Template</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0a0a12;color:#e8e9f2;transition:background .8s,color .8s;min-height:100vh}
+body[data-theme="dusk"]{background:linear-gradient(160deg,#221038,#5b1e3f 60%,#8a3324)}
+body[data-theme="ceramic"]{background:#f3efe6;color:#23201a}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.3px);background-size:14px 14px;pointer-events:none;opacity:.5}
+body[data-theme="ceramic"]:before{background-image:radial-gradient(rgba(0,0,0,.18) 1.2px,transparent 1.3px)}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:30;background:#e8e9f2;color:#111;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:56px 18px 110px;position:relative}
+.eyebrow{letter-spacing:.35em;font-size:12px;color:#8b93ff;text-align:center}
+body[data-theme="ceramic"] .eyebrow{color:#7a5a12}
+h1{text-align:center;font-size:clamp(34px,7vw,72px);letter-spacing:.06em;margin:10px 0 6px}
+h1 .dots{color:#8b93ff}
+.sub{text-align:center;color:#9aa0bd;max-width:620px;margin:0 auto 18px;line-height:1.7;font-size:14px}
+body[data-theme="ceramic"] .sub{color:#6d675a}
+.themeRow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tbtn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;padding:10px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.tbtn.on{background:#8b93ff;color:#fff;border-color:#8b93ff}
+body[data-theme="ceramic"] .tbtn{border-color:#c9c0aa;background:#fff}
+body[data-theme="ceramic"] .tbtn.on{background:#23201a;color:#f3efe6}
+#wave{width:100%;height:110px;display:block;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px;background:rgba(255,255,255,.045);backdrop-filter:blur(8px)}
+body[data-theme="ceramic"] .card{border-color:#ddd3ba;background:#fffdf6}
+.card h2{font-size:13px;letter-spacing:.22em;color:#8b93ff;margin-bottom:4px}
+body[data-theme="ceramic"] .card h2{color:#7a5a12}
+.card .desc{font-size:13px;color:#9aa0bd;margin-bottom:18px;line-height:1.6}
+body[data-theme="ceramic"] .desc{color:#6d675a}
+.num{color:#5b6285;font-size:12px}
+/* dock */
+.dock{position:relative;display:flex;gap:4px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px}
+body[data-theme="ceramic"] .dock{background:#eae3cf;border-color:#d8cdb0}
+.dock button{flex:1;border:0;background:none;color:inherit;font:inherit;font-size:20px;padding:11px 0;border-radius:999px;cursor:pointer;position:relative;z-index:2}
+.lens{position:absolute;top:6px;left:6px;height:44px;width:52px;background:#5b6cff;border-radius:999px;transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s;z-index:1;box-shadow:0 0 24px rgba(91,108,255,.8)}
+#dockPanel{margin-top:14px;font-size:14px;line-height:1.7;color:#c6cbe4;min-height:52px}
+body[data-theme="ceramic"] #dockPanel{color:#57503f}
+/* split pill */
+.pillwrap{display:flex;justify-content:center;padding:8px 0}
+#splitPill{display:flex;align-items:center;gap:0;background:#171725;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px;overflow:hidden;transition:all .5s cubic-bezier(.2,.8,.2,1);max-width:220px}
+body[data-theme="ceramic"] #splitPill{background:#fff;border-color:#d8cdb0}
+#splitPill.open{max-width:430px}
+#splitPill .main{background:#8b93ff;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+#splitPill .opts{display:none;gap:6px;padding:0 8px}
+#splitPill.open .opts{display:flex}
+#splitPill .opts a,#splitPill .opts button{background:rgba(255,255,255,.1);color:inherit;border:1px solid rgba(255,255,255,.2);padding:9px 14px;border-radius:999px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+body[data-theme="ceramic"] #splitPill .opts a{background:#f3efe6}
+#splitDone{display:none;text-align:center;background:#e9f7ee;color:#11663a;border-radius:999px;padding:13px 24px;font-weight:700;font-size:14px}
+/* command palette */
+.cmdlist{display:flex;flex-direction:column;gap:6px}
+.cmd{text-align:left;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);color:inherit;border-radius:14px;padding:13px 16px;font:inherit;font-size:14px;cursor:pointer;display:flex;justify-content:space-between}
+body[data-theme="ceramic"] .cmd{background:#f6f1e2;border-color:#ddd3ba}
+.cmd:hover{border-color:#8b93ff}
+.cmdlist input{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:14px;padding:14px 16px;font:inherit;font-size:15px;margin-bottom:10px;outline:none}
+body[data-theme="ceramic"] .cmdlist input{background:#fff;border-color:#d8cdb0}
+/* radial */
+.radial{position:relative;width:210px;height:210px;margin:6px auto;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:radial-gradient(circle,rgba(139,147,255,.25),transparent 65%)}
+body[data-theme="ceramic"] .radial{border-color:#c9bfa0}
+.radial .core{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+.rq{position:absolute;width:62px;height:62px;border-radius:50%;background:#171725;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:22px;cursor:pointer}
+body[data-theme="ceramic"] .rq{background:#23201a}
+.rq.q1{top:12px;left:12px}.rq.q2{top:12px;right:12px}.rq.q3{bottom:12px;left:12px}.rq.q4{bottom:12px;right:12px}
+.rq:hover{background:#8b93ff}
+/* drum */
+.drums{display:flex;gap:12px;justify-content:center;align-items:center}
+.drum{text-align:center}
+.drum .val{font-size:40px;font-weight:800;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 8px;min-width:78px;color:#aeb6ff}
+body[data-theme="ceramic"] .drum .val{background:#23201a;color:#f3efe6}
+.drum button{display:block;margin:6px auto;background:none;border:1px solid rgba(255,255,255,.3);color:inherit;width:44px;height:32px;border-radius:10px;cursor:pointer;font-size:14px}
+body[data-theme="ceramic"] .drum button{border-color:#c9bfa0}
+.drum .lab{font-size:11px;letter-spacing:.2em;color:#9aa0bd;margin-top:6px}
+#drumOut{text-align:center;margin-top:14px;font-weight:700;color:#8b93ff}
+/* toast island controls */
+.modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.modebtn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:inherit;padding:11px 18px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+body[data-theme="ceramic"] .modebtn{background:#fff;border-color:#d8cdb0}
+.modebtn.on{background:#8b93ff;color:#fff}
+/* toast */
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-140%);transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:50;background:#141422;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:22px;padding:16px 20px;width:min(420px,92vw);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#toast.show{transform:translate(-50%,0)}
+#toast .trow{display:flex;justify-content:space-between;align-items:center}
+#toast b{font-size:15px}#toast .pct{color:#8b93ff;font-weight:800}
+#toast .bar{display:flex;gap:3px;margin-top:12px}
+#toast .bar i{flex:1;height:10px;border-radius:3px;background:#2c2f45}
+#toast .bar i.on{background:#34d399;box-shadow:0 0 8px #34d399}
+#toast.crimson{border-color:#f87171}#toast.crimson .bar i.on{background:#f87171;box-shadow:0 0 8px #f87171}
+.cta{text-align:center;margin-top:34px;border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:34px;background:rgba(255,255,255,.04)}
+body[data-theme="ceramic"] .cta{background:#fffdf6;border-color:#ddd3ba}
+.cta h2{font-size:24px;letter-spacing:.04em;margin-bottom:10px}
+.cta p{color:#9aa0bd;font-size:14px;line-height:1.7;margin-bottom:20px}
+body[data-theme="ceramic"] .cta p{color:#6d675a}
+.wa{display:inline-block;background:#22c55e;color:#06281a;font-weight:800;padding:15px 30px;border-radius:999px;font-family:Inter,system-ui,sans-serif}
+footer{text-align:center;color:#6d7390;font-size:12px;margin-top:26px;line-height:1.8}
+</style></head><body data-theme="obsidian">
+<a class="back" href="../../index.html">← Template Gallery</a>
+
+<div id="toast"><div class="trow"><b id="toastTitle">Deploying…</b><span class="pct" id="toastPct">0%</span></div><div class="bar" id="toastBar"></div><div id="toastSub" style="font-size:12px;color:#9aa0bd;margin-top:9px"></div></div>
+
+<div class="wrap">
+<div class="eyebrow">DOT MATRIX UI KIT · INSPIRED TEMPLATE</div>
+<h1>MATRIX<span class="dots">•••</span></h1>
+<p class="sub">Tech / AI / Gaming businesses ke liye dark LED-dot style dashboard template. Neeche 6 live controls hain — sab chal rahe hain, try karo. Theme switch karke dekho: Obsidian → Dusk → Ceramic.</p>
+<div class="themeRow">
+<button class="tbtn on" onclick="setTheme('obsidian',this)">🌑 Obsidian</button>
+<button class="tbtn" onclick="setTheme('dusk',this)">🌆 Dusk</button>
+<button class="tbtn" onclick="setTheme('ceramic',this)">☀️ Ceramic</button>
+</div>
+<canvas id="wave" width="1000" height="110"></canvas>
+
+<div class="grid">
+<!-- 01 Floating Dock -->
+<div class="card"><div class="num">01</div><h2>FLOATING TAB BAR</h2><p class="desc">Tab badlo — panel turant badlega. Asli app jaisa navigation.</p>
+<div class="dock" id="dock"><div class="lens" id="lens"></div>
+<button onclick="dockTab(0,this)">⌂</button><button onclick="dockTab(1,this)">⌕</button><button onclick="dockTab(2,this)">✉</button><button onclick="dockTab(3,this)">✦</button><button onclick="dockTab(4,this)">◉</button></div>
+<div id="dockPanel">⌂ Home — Dashboard ka overview: aaj ke orders, sales aur live stats yahan dikhenge.</div></div>
+
+<!-- 02 Split Pill -->
+<div class="card"><div class="num">02</div><h2>MORPHING SPLIT PILL</h2><p class="desc">"Share" dabaao — pill khulega. Koi option chuno to confirmation dikhega.</p>
+<div class="pillwrap"><div id="splitPill"><button class="main" id="splitMain" onclick="togglePill()">↗ Share</button>
+<span class="opts"><a href="https://wa.me/918829924189?text=Hi!%20Ye%20MATRIX%20template%20dekho" target="_blank" rel="noopener">WhatsApp</a><button onclick="pillDone('Link copied ✓')">Copy Link</button><button onclick="pillDone('Sent ✓')">Send</button></span></div>
+<div id="splitDone">✓ Link copied</div></div></div>
+
+<!-- 03 Command Palette -->
+<div class="card"><div class="num">03</div><h2>COMMAND PALETTE</h2><p class="desc">Type karke filter karo, kisi bhi command par click karo — turant action hoga.</p>
+<div class="cmdlist"><input id="cmdQ" placeholder="🔍 Command search karo… (⌘K)" oninput="filterCmds()">
+<div id="cmdRows"></div></div></div>
+
+<!-- 04 Radial Dial -->
+<div class="card"><div class="num">04</div><h2>RADIAL CONTEXT DIAL</h2><p class="desc">Gol dial ke 4 hisso par click karo — Pin, Edit, Share, Delete.</p>
+<div class="radial"><div class="core">✦</div>
+<button class="rq q1" onclick="radial('📌 Pinned! Ye item upar fix ho gaya.')">📌</button>
+<button class="rq q2" onclick="radial('✏️ Editing mode khul gaya.')">✏️</button>
+<button class="rq q3" onclick="radial('🗑️ Deleted — Crimson alert! (demo mein wapas aa jayega)')">🗑</button>
+<button class="rq q4" onclick="radial('↗ Shared! Link doston ko bhej diya.')">↗</button></div></div>
+
+<!-- 05 Drum Picker -->
+<div class="card"><div class="num">05</div><h2>MECHANICAL DRUM PICKER</h2><p class="desc">▲ ▼ daba-kar time set karo — drum ghumega, neeche final time dikhega.</p>
+<div class="drums">
+<div class="drum"><button onclick="drum('h',1)">▲</button><div class="val" id="dH">10</div><button onclick="drum('h',-1)">▼</button><div class="lab">HOUR</div></div>
+<div style="font-size:30px;font-weight:800">:</div>
+<div class="drum"><button onclick="drum('m',1)">▲</button><div class="val" id="dM">30</div><button onclick="drum('m',-1)">▼</button><div class="lab">MIN</div></div>
+<div class="drum"><button onclick="drum('a',1)">▲</button><div class="val" id="dA" style="font-size:26px;padding-top:20px;padding-bottom:20px">AM</div><button onclick="drum('a',-1)">▼</button><div class="lab">AM / PM</div></div>
+</div><div id="drumOut">⏰ Selected: 10:30 AM</div></div>
+
+<!-- 06 Toast Island -->
+<div class="card"><div class="num">06</div><h2>LIVE TOAST ISLAND</h2><p class="desc">Koi bhi mode chuno — upar LED progress island chalega, % ke saath.</p>
+<div class="modes">
+<button class="modebtn" onclick="toastMode('upload',this)">⬆ Upload</button>
+<button class="modebtn" onclick="toastMode('deploy',this)">🚀 Deploy</button>
+<button class="modebtn" onclick="toastMode('payment',this)">💳 Payment</button>
+<button class="modebtn" onclick="toastMode('alert',this)">⚠ Alert</button>
+</div><p class="desc" style="margin-top:16px;text-align:center">Upar dekho — island aaya hoga ↑</p></div>
+</div>
+
+<div class="cta"><h2>Ye style aapke business par lagega? 🎛️</h2>
+<p>LED dot-matrix look tech startups, gaming, AI tools aur modern dashboards ke liye perfect hai. Naam, logo, rang — sab aapka apna ho jayega. Baat karne ke liye WhatsApp karo:</p>
+<a class="wa" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20MATRIX%20Dot%20Matrix%20template%20apne%20business%20ke%20liye%20chahiye" target="_blank" rel="noopener">💬 WhatsApp par Order Karo</a></div>
+
+<footer>MATRIX template · Dot-matrix style inspired by ZeroWing's MATRIX kit (zerowing.in) — ye code hamara apna hai<br>TemplateGallery · © 2026</footer>
+</div>
+
+<script>
+// Theme
+function setTheme(t,btn){document.body.dataset.theme=t;document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawWave();}
+// LED wave canvas
+const cv=document.getElementById('wave'),ctx=cv.getContext('2d');let tick=0;
+function alive(){return document.body.dataset.theme!=='ceramic';}
+function drawWave(){const dark=document.body.dataset.theme==='ceramic';ctx.clearRect(0,0,cv.width,cv.height);
+for(let x=0;x<cv.width;x+=22){for(let y=0;y<cv.height;y+=22){
+const v=Math.sin(x/90+tick)*Math.cos(y/70+tick*.8);
+const a=.12+Math.abs(v)*.75;
+ctx.fillStyle=dark?`rgba(90,70,20,${a})`:`rgba(139,147,255,${a})`;
+ctx.beginPath();ctx.arc(x+11,y+11,2+Math.abs(v)*3,0,7);ctx.fill();}}}
+setInterval(()=>{tick+=.06;drawWave();},50);drawWave();
+// Dock
+const panels=['⌂ Home — Dashboard ka overview: aaj ke orders, sales aur live stats yahan dikhenge.','⌕ Search — Poori site mein kuch bhi dhoondho, turant result milega.','✉ Inbox — Customers ke messages, enquiries aur order notifications.','✦ AI Assistant — Sawal poochho, auto-reply milega — 24×7.','◉ Profile — Apni shop ki settings, photo, timing aur rates.'];
+function dockTab(i,btn){const lens=document.getElementById('lens');lens.style.left=(6+i*btn.offsetWidth+ (btn.offsetWidth-52)/2)+'px';document.getElementById('dockPanel').textContent=panels[i];}
+window.addEventListener('resize',()=>{const a=document.querySelector('#dock button');if(a)dockTab(0,a);});
+setTimeout(()=>{const a=document.querySelector('#dock button');if(a){a.click();}},80);
+// Split pill
+function togglePill(){document.getElementById('splitPill').classList.toggle('open');}
+function pillDone(msg){document.getElementById('splitPill').style.display='none';const d=document.getElementById('splitDone');d.textContent='✓ '+msg;d.style.display='block';setTimeout(()=>{d.style.display='none';document.getElementById('splitPill').style.display='flex';document.getElementById('splitPill').classList.remove('open');},2200);}
+// Command palette
+const cmds=[{n:'🚀 Deploy Production',a:()=>toastMode('deploy')},{n:'☀️ Toggle Ceramic Mode',a:()=>setTheme(document.body.dataset.theme==='ceramic'?'obsidian':'ceramic',document.querySelectorAll('.tbtn')[document.body.dataset.theme==='ceramic'?0:2])},{n:'💬 WhatsApp par Order Karo',a:()=>window.open('https://wa.me/918829924189?text=Hi!%20Mujhe%20website%20template%20chahiye','_blank')},{n:'📄 Naya Page Banao',a:()=>toastMode('upload')},{n:'👥 Team ko Invite Karo',a:()=>toastMode('payment')}];
+function renderCmds(q=''){document.getElementById('cmdRows').innerHTML=cmds.filter(c=>c.n.toLowerCase().includes(q.toLowerCase())).map((c,i)=>`<button class="cmd" onclick="runCmd(${cmds.indexOf(c)})"><span>${c.n}</span><span style="opacity:.5">↵</span></button>`).join('')||'<p style="font-size:13px;color:#9aa0bd;padding:8px">Koi command nahi mili.</p>';}
+function runCmd(i){cmds[i].a();}
+function filterCmds(){renderCmds(document.getElementById('cmdQ').value);}
+renderCmds();
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('cmdQ').focus();document.getElementById('cmdQ').scrollIntoView({behavior:'smooth',block:'center'});}});
+// Radial
+function radial(msg){const t=document.getElementById('toast');document.getElementById('toastTitle').textContent=msg.split(' —')[0];document.getElementById('toastSub').textContent=msg;document.getElementById('toastPct').textContent='100%';document.querySelectorAll('#toastBar i').forEach(d=>d.classList.add('on'));t.classList.toggle('crimson',msg.includes('Deleted'));t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+// Drum picker
+let H=10,M=30,AP='AM';
+function drum(which,d){if(which==='h'){H=(H+d+11)%12+1;if(H===0)H=12;}if(which==='m'){M=(M+d*5+60)%60;}if(which==='a'){AP=AP==='AM'?'PM':'AM';}
+document.getElementById('dH').textContent=String(H).padStart(2,'0');document.getElementById('dM').textContent=String(M).padStart(2,'0');document.getElementById('dA').textContent=AP;
+document.getElementById('drumOut').textContent='⏰ Selected: '+String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')+' '+AP;}
+// Toast island
+const bar=document.getElementById('toastBar');bar.innerHTML='<i></i>'.repeat(38);
+const modes={upload:['Uploading file…','Cobalt mode'],deploy:['Deploying to production…','Emerald success aayega'],payment:['Payment verify ho raha hai…','Pearl Ceramic confirmation'],alert:['⚠ API limit warning','Crimson alert mode']};
+let toastTimer=null;
+function toastMode(mode,btn){document.querySelectorAll('.modebtn').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');
+const t=document.getElementById('toast');t.classList.toggle('crimson',mode==='alert');
+document.getElementById('toastTitle').textContent=modes[mode][0];document.getElementById('toastSub').textContent=modes[mode][1];
+t.classList.add('show');let p=0;clearInterval(toastTimer);
+toastTimer=setInterval(()=>{p+=Math.random()*14+4;if(p>=100){p=100;clearInterval(toastTimer);document.getElementById('toastTitle').textContent=mode==='alert'?'⚠ Limit 92% — ruko!':mode==='payment'?'✓ Payment verified':mode==='deploy'?'✓ Live on internet!':'✓ Upload complete!';setTimeout(()=>t.classList.remove('show'),2400);}
+document.getElementById('toastPct').textContent=Math.floor(p)+'%';
+[...bar.children].forEach((d,i)=>d.classList.toggle('on',i<p/100*38));},120);}
+</script></body></html>
