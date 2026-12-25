@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rajwadi Jewels — Jewellery Website Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:#160d0d;color:#f3e7d3}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#c9a45c;color:#160d0d;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;font-family:Inter,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #3a2a22}
+.logo{font-size:24px;letter-spacing:.14em}.logo span{color:#c9a45c}
+nav{display:flex;gap:18px;font-size:14px;font-family:Inter,sans-serif;letter-spacing:.08em}
+.btn{display:inline-block;background:#c9a45c;color:#160d0d;padding:13px 28px;border-radius:999px;font-weight:800;font-family:Inter,sans-serif}
+.hero{text-align:center;padding:52px 5vw 34px}
+.eyebrow{letter-spacing:.4em;font-size:12px;color:#c9a45c;font-family:Inter,sans-serif}
+.hero h1{font-size:clamp(36px,6vw,66px);font-weight:400;margin:14px 0 8px}
+.hero h1 em{color:#c9a45c}
+.hero p{opacity:.7;max-width:560px;margin:0 auto 26px;line-height:1.75;font-family:Inter,sans-serif;font-size:16px}
+.heroimg{max-width:980px;margin:0 auto 8px;border-radius:6px;overflow:hidden;border:1px solid #57402c;padding:8px}
+.heroimg img{width:100%;height:400px;object-fit:cover;display:block}
+section{padding:44px 5vw}
+h2{font-size:clamp(26px,4vw,40px);font-weight:400;text-align:center;margin-bottom:6px}
+.sub{text-align:center;opacity:.65;margin-bottom:28px;font-family:Inter,sans-serif}
+.coll{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.item{border:1px solid #453324;border-radius:8px;overflow:hidden;background:#1f1313}
+.item img{width:100%;height:250px;object-fit:cover}
+.item .in{padding:20px;text-align:center}
+.item h3{font-size:20px;font-weight:400;margin-bottom:4px}
+.item .det{font-family:Inter,sans-serif;font-size:13px;opacity:.6}
+.item .pr{color:#c9a45c;font-size:20px;margin:12px 0;font-family:Inter,sans-serif;font-weight:800}
+.item .btn{padding:10px 22px;font-size:14px}
+.calc{max-width:760px;margin:0 auto;border:1px solid #57402c;border-radius:10px;padding:30px;background:#1f1313}
+.calc h3{font-weight:400;font-size:22px;margin-bottom:6px}
+.calc p{opacity:.65;font-size:14px;font-family:Inter,sans-serif;line-height:1.7}
+.purities{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.pur{border:1px solid #c9a45c;background:none;color:#f3e7d3;padding:11px 22px;border-radius:999px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif}
+.pur.on{background:#c9a45c;color:#160d0d}
+#calcOut{font-size:26px;color:#c9a45c;font-weight:800;font-family:Inter,sans-serif}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;text-align:center}
+.trust div{border:1px solid #453324;border-radius:10px;padding:24px}
+.trust .ic{font-size:28px}.trust h3{font-weight:400;margin:10px 0 4px;font-size:18px}
+.trust p{opacity:.65;font-size:13.5px;font-family:Inter,sans-serif;line-height:1.6}
+.cta{text-align:center;padding:46px 5vw 60px}
+.cta p{opacity:.7;max-width:520px;margin:10px auto 24px;font-family:Inter,sans-serif;line-height:1.7}
+footer{text-align:center;opacity:.55;padding:26px;font-size:13px;font-family:Inter,sans-serif;line-height:1.9}
+footer a{color:#c9a45c;font-weight:700}
+@media(max-width:720px){nav{display:none}.heroimg img{height:260px}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<header><div class="logo">RAJWADI <span>JEWELS</span> 💎</div><nav><a href="#collections">COLLECTIONS</a><a href="#calc">GOLD RATE</a><a href="#trust">BHAROSA</a></nav><a class="btn" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Jewellery%20website%20template%20chahiye" target="_blank" rel="noopener" style="padding:11px 22px">Enquiry</a></header>
+<div class="hero"><div class="eyebrow">SINCE 1975 · BIS HALLMARKED</div>
+<h1>Chamak jo <em>pehchan</em> bane</h1>
+<p>Teen peedhiyon ka bharosa. Har gehna BIS hallmarked, har design haathon se bana — aapki sabse khaas shaam ke liye.</p>
+<div class="heroimg"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80" alt="Diamond ring"></div></div>
+<section id="collections"><h2>Featured Collections</h2><p class="sub">Haathon se bane, dil se chune hue tukde</p>
+<div class="coll">
+<div class="item"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80" alt="Diamond ring"><div class="in"><h3>The Solitaire Ring</h3><div class="det">1.2 carat · VVS1 · 18K gold</div><div class="pr">₹72,000</div><a class="btn" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Solitaire%20Ring%20dekhni%20hai%20-%20Jewellery%20template%20wala%20design" target="_blank" rel="noopener">WhatsApp Par Poochho</a></div></div>
+<div class="item"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80" alt="Gold rings"><div class="in"><h3>Couple Bands</h3><div class="det">22K gold · pair · engraving free</div><div class="pr">₹38,500</div><a class="btn" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Couple%20Bands%20dekhne%20hain" target="_blank" rel="noopener">WhatsApp Par Poochho</a></div></div>
+<div class="item"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80" alt="Ring in box"><div class="in"><h3>Bridal Promise Ring</h3><div class="det">Diamond · premium gift box</div><div class="pr">₹45,999</div><a class="btn" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Bridal%20Promise%20Ring%20dekhni%20hai" target="_blank" rel="noopener">WhatsApp Par Poochho</a></div></div>
+</div></section>
+<section id="calc" style="padding-top:0"><div class="calc"><h3>💰 Live Gold Price Calculator</h3>
+<p>Apni pasand ki purity chuno —127/10g ka andaz rate turant dikhega. (Demo rates — asal rate dukaan par milega.)</p>
+<div class="purities"><button class="pur on" data-r="7350" data-name="24K">24K Shudh</button><button class="pur" data-r="6740" data-name="22K">22K (Gehno wala)</button><button class="pur" data-r="5510" data-name="18K">18K</button></div>
+<div id="calcOut">24K · ₹73,500 / 10g</div>
+<p style="margin-top:10px">10 gram ke hisaab se. Making charges alag — dukaan par clear bata denge.</p></div></section>
+<section id="trust" style="padding-top:0"><h2>Kyun Rajwadi?</h2><p class="sub">Bharosa hi hamara gehna hai</p>
+<div class="trust">
+<div><div class="ic">🛡️</div><h3>BIS Hallmarked</h3><p>Har item par sarkari hallmark — purity ki guarentee.</p></div>
+<div><div class="ic">🔄</div><h3>Exchange Policy</h3><p>Purana sona sahi daam par, naya design turant.</p></div>
+<div><div class="ic">✨</div><h3>Custom Design</h3><p>Aapki photo wala design 7 din mein taiyaar.</p></div>
+<div><div class="ic">🏆</div><h3>50 Saal Bharosa</h3><p>1975 se ek hi dukaan, ek hi parivaar.</p></div>
+</div></section>
+<div class="cta"><h2>Aaj hi dukaan par aao ☕</h2><p>Chai hamari taraf se, design dekhna bilkul free. Ya ghar baithe WhatsApp par photo mangao.</p>
+<a class="btn" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Jewellery%20website%20template%20banwani%20hai%20-%20Rajwadi%20wala%20style" target="_blank" rel="noopener">💬 WhatsApp karo — 88299-24189</a></div>
+<footer>Rajwadi Jewels · Since 1975 · BIS Licence CM/L-12345 · Rates roz update hote hain<br><a href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Jewellery%20website%20template%20chahiye" target="_blank" rel="noopener">Template order karne ke liye WhatsApp karo</a></footer>
+<script>
+document.querySelectorAll('.pur').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.pur').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.getElementById('calcOut').textContent=b.dataset.name+' · ₹'+(+b.dataset.r*10).toLocaleString('en-IN')+' / 10g';}));
+</script></body></html>

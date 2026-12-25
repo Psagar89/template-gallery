@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EternalKnots — Wedding Planner Website Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,serif;background:#fffbf7;color:#4a3348}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#4a3348;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;font-family:Inter,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw}
+.logo{font-size:23px;letter-spacing:.06em}.logo span{color:#c2708a}
+nav{display:flex;gap:18px;font-size:14px;font-family:Inter,sans-serif;font-weight:600}
+.btn{display:inline-block;background:#c2708a;color:#fff;padding:13px 28px;border-radius:999px;font-weight:700;font-family:Inter,sans-serif}
+.hero{position:relative;padding:90px 5vw 110px;text-align:center;color:#fff;background:url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,15,35,.35),rgba(40,15,35,.72))}
+.hero .in{position:relative}
+.eyebrow{letter-spacing:.4em;font-size:12px;font-family:Inter,sans-serif}
+.hero h1{font-size:clamp(38px,6.5vw,70px);font-weight:400;margin:14px 0 10px}
+.hero h1 em{color:#f2b8c6}
+.hero p{max-width:540px;margin:0 auto 26px;line-height:1.75;font-family:Inter,sans-serif;opacity:.92}
+section{padding:50px 5vw}
+h2{font-size:clamp(27px,4vw,42px);font-weight:400;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:#9a7a8d;margin-bottom:28px;font-family:Inter,sans-serif}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.svc{background:#fff;border:1px solid #f3e2ea;border-radius:22px;padding:26px;text-align:center}
+.svc .ic{font-size:32px}.svc h3{margin:12px 0 6px;font-size:19px}.svc p{color:#8a6d7d;font-size:14px;line-height:1.65;font-family:Inter,sans-serif}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.gallery img{width:100%;height:280px;object-fit:cover;border-radius:20px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pack{border:1px solid #f0dbe4;border-radius:24px;padding:28px;background:#fff;text-align:center}
+.pack.hot{border-color:#c2708a;box-shadow:0 20px 40px -22px rgba(194,112,138,.55)}
+.pack .pn{letter-spacing:.25em;font-size:12px;color:#c2708a;font-family:Inter,sans-serif;font-weight:800}
+.pack .pp{font-size:36px;margin:12px 0}.pack li{margin:9px 0 9px 18px;text-align:left;color:#7d5c6e;font-family:Inter,sans-serif;font-size:14.5px}
+.pack .btn{margin-top:14px}
+.formbox{max-width:680px;margin:0 auto;background:#fff;border:1px solid #f3e2ea;border-radius:26px;padding:30px}
+.formbox label{font-weight:700;font-size:14px;font-family:Inter,sans-serif}
+.formbox input,.formbox select{width:100%;padding:14px;border:1.5px solid #eed3df;border-radius:14px;font-size:16px;margin:7px 0 16px;font-family:Inter,sans-serif}
+#msg{margin-top:14px;font-weight:700;display:none;background:#fdf0f4;padding:14px;border-radius:12px;font-family:Inter,sans-serif;font-size:14px;line-height:1.6}
+footer{text-align:center;color:#a07d90;padding:28px;font-size:14px;font-family:Inter,sans-serif;line-height:1.9}
+footer a{color:#c2708a;font-weight:700}
+@media(max-width:720px){nav{display:none}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<header><div class="logo">Eternal<span>Knots</span> 💍</div><nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#packages">Packages</a></nav><a class="btn" href="#enquiry" style="padding:11px 22px">Date Book Karo</a></header>
+<div class="hero"><div class="in"><div class="eyebrow">WEDDING PLANNERS · SINCE 2012</div>
+<h1>Aapki kahani,<br><em>hamesha ke liye</em> khoobsurat</h1>
+<p>Haldi se vidaai tak — venue, sajawat, photo, khana sab ek team sambhalegi. Aap sirf muskurao, baaki hum.</p>
+<a class="btn" href="#enquiry">Apni Date Check Karo →</a></div></div>
+<section id="services"><h2>Hamari Services</h2><p class="sub">Har function, har khushi — hum saath hain</p>
+<div class="services">
+<div class="svc"><div class="ic">🏰</div><h3>Venue & Decor</h3><p>Palace, lawn, banquet — theme sajawat aapke sapno jaisi.</p></div>
+<div class="svc"><div class="ic">📸</div><h3>Photo & Film</h3><p>Candid + traditional photography, teaser film free.</p></div>
+<div class="svc"><div class="ic">🍽️</div><h3>Catering</h3><p>75+ dishes, live counters — mehmaan khush ho jayenge.</p></div>
+<div class="svc"><div class="ic">💃</div><h3>Entertainment</h3><p>Sangeet choreography, DJ, dhol — dhoom pakka.</p></div>
+</div></section>
+<section id="gallery" style="padding-top:0"><h2>Pichhli Shaadiyan</h2><p class="sub">Asli jodon ki asli tasveerein</p>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Wedding hands">
+<img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80" alt="Wedding celebration">
+<img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Wedding decor table">
+</div></section>
+<section id="packages" style="padding-top:0"><h2>Packages</h2><p class="sub">Budget ke hisaab se, bina tension</p>
+<div class="packs">
+<div class="pack"><div class="pn">SILVER</div><div class="pp">₹1.5 Lakh</div><ul><li>Venue + basic decor</li><li>Photo (2 din)</li><li>500 guests catering</li></ul><a class="btn" href="#enquiry">Silver Chuno</a></div>
+<div class="pack hot"><div class="pn">GOLD ⭐ SABSE POPULAR</div><div class="pp">₹3.5 Lakh</div><ul><li>Premium venue + theme decor</li><li>Photo + film + teaser</li><li>800 guests + live counters</li><li>Sangeet choreography free</li></ul><a class="btn" href="#enquiry">Gold Chuno</a></div>
+<div class="pack"><div class="pn">ROYAL</div><div class="pp">₹7 Lakh+</div><ul><li>Palace venue, royal decor</li><li>Celebrity photographer</li><li>1,500 guests, 5-star catering</li><li>3 din ke saare functions</li></ul><a class="btn" href="#enquiry">Royal Chuno</a></div>
+</div></section>
+<section id="enquiry" style="padding-top:0"><h2>Apni Date Check Karo 💌</h2><p class="sub">Form bharo — seedha WhatsApp par baat hogi, 2 ghante mein reply</p>
+<div class="formbox">
+<label>Dulha/Dulhan ka Naam (Joda)</label><input id="fn" placeholder="e.g. Aarav & Kiara">
+<label>Shaadi ki Date</label><input id="fd" type="date">
+<label>Kitne Mehmaan?</label><select id="fg"><option>200–500</option><option>500–800</option><option>800–1500</option><option>1500+</option></select>
+<button class="btn" style="width:100%" onclick="sendWA()">💬 WhatsApp Par Date Confirm Karo</button>
+<div id="msg"></div></div></section>
+<footer>EternalKnots Wedding Planners · 400+ shaadiyan safalta se 💍<br><a href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Wedding%20Planner%20website%20template%20banwana%20hai" target="_blank" rel="noopener">Template order: WhatsApp 88299-24189</a></footer>
+<script>
+document.getElementById('fd').min=new Date().toISOString().split('T')[0];
+function sendWA(){const n=document.getElementById('fn').value.trim(),d=document.getElementById('fd').value,g=document.getElementById('fg').value,m=document.getElementById('msg');
+ m.style.display='block';
+ if(n.length<3||!d){m.style.color='#b91c1c';m.textContent='⚠️ Apna naam (joda) aur shaadi ki date dono daalna zaroori hai.';return;}
+ const txt=`Hi! Hum hain ${n}. Hamari shaadi ${d} ko hai, mehmaan lagbhag ${g}. Kya date available hai?`;
+ m.innerHTML='✅ Bilkul! WhatsApp khul raha hai — bas Send dabao. <a href="https://wa.me/918829924189?text='+encodeURIComponent(txt)+'" target="_blank" style="color:#c2708a;text-decoration:underline">Yahan click karo agar na khule</a>';
+ window.open('https://wa.me/918829924189?text='+encodeURIComponent(txt),'_blank');}
+</script></body></html>

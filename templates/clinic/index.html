@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarePoint Clinic — Doctor/Clinic Website Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#f2faf9;color:#14332f}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#14332f;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:#fff;box-shadow:0 4px 20px rgba(20,51,47,.07);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:22px}.logo span{color:#0e9f8a}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:#0e9f8a;color:#fff;padding:13px 26px;border-radius:999px;font-weight:700}
+.topbar{background:#0e9f8a;color:#e6fff9;text-align:center;font-size:13px;padding:9px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;padding:38px 5vw 48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.05;letter-spacing:-.02em}
+.hero h1 em{color:#0e9f8a;font-style:normal}
+.hero p{color:#5c7470;margin:16px 0 24px;font-size:17px;line-height:1.65}
+.hero img{width:100%;height:420px;object-fit:cover;border-radius:28px}
+.chiprow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{background:#fff;border:1px solid #cfe8e2;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600}
+section{padding:46px 5vw}
+h2{font-size:clamp(26px,4vw,40px);margin-bottom:6px}
+.sub{color:#6d8a85;margin-bottom:26px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.svc{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(20,51,47,.06)}
+.svc .ic{font-size:28px}.svc h3{margin:10px 0 6px}.svc p{color:#6d8a85;font-size:14px;line-height:1.6}
+.svc .pr{font-weight:800;color:#0e9f8a;margin-top:10px}
+.docgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.doc{background:#fff;border-radius:22px;overflow:hidden;display:flex;box-shadow:0 10px 28px rgba(20,51,47,.08)}
+.doc img{width:150px;object-fit:cover}
+.doc .in{padding:20px}.doc h3{font-size:18px}.doc .spec{color:#0e9f8a;font-weight:700;font-size:13px;margin:3px 0 8px}
+.doc p{color:#6d8a85;font-size:13.5px;line-height:1.6}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(20,51,47,.06)}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #e8f3f0;font-size:15px}
+th{background:#e9f7f4;color:#0e7a68}
+.bookbox{max-width:720px;margin:0 auto;background:#fff;border-radius:26px;padding:30px;box-shadow:0 14px 36px rgba(20,51,47,.1)}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.slot{border:1.5px solid #cfe8e2;background:#fff;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer}
+.slot.on{background:#0e9f8a;color:#fff;border-color:#0e9f8a}
+.bookbox select{width:100%;padding:13px;border-radius:14px;border:1.5px solid #cfe8e2;font-size:16px;margin:8px 0 18px}
+#msg{margin-top:16px;background:#e9f7f4;border-radius:16px;padding:16px;font-weight:600;color:#0b6b5c;display:none;line-height:1.7}
+#msg a{color:#0e9f8a;text-decoration:underline;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center;margin-bottom:6px}
+.stat{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(20,51,47,.06)}
+.stat b{font-size:28px;color:#0e9f8a;display:block}.stat span{color:#6d8a85;font-size:13px}
+footer{text-align:center;color:#7d9a95;padding:28px;font-size:14px;line-height:1.9}
+footer a{color:#0e9f8a;font-weight:700}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero img{height:300px}nav{display:none}.doc img{width:120px}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<div class="topbar">🚨 Emergency: 88299-24189 · OPD Roz 9 AM – 8 PM · Sunday 10 AM – 2 PM</div>
+<header><div class="logo">Care<span>Point</span> 🏥</div><nav><a href="#doctors">Doctors</a><a href="#services">Services</a><a href="#book">Appointment</a></nav><a class="btn" href="#book" style="padding:11px 22px">Token Lo</a></header>
+<section class="hero" style="padding-top:38px"><div><h1>Sehat ka khayal,<br><em>ghar ke paas.</em></h1>
+<p>Experienced doctors, sahi salah aur bina lambi line ke token. Appointment book karo — clinic aate hi number aa jayega.</p>
+<a class="btn" href="#book">Abhi Token Book Karo →</a>
+<div class="chiprow"><span class="chip">✓ No waiting (token system)</span><span class="chip">✓ Reports WhatsApp par</span><span class="chip">✓ BP/Sugar check free</span></div></div>
+<img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=80" alt="Doctor smiling"></section>
+<div class="stats" style="padding:0 5vw"><div class="stat"><b>15+</b><span>Saal experience</span></div><div class="stat"><b>50,000+</b><span>Mareez dekhe</span></div><div class="stat"><b>4.9★</b><span>2,400 reviews</span></div><div class="stat"><b>7 din</b><span>OPD open</span></div></div>
+<section id="doctors"><h2>Hamare Doctors</h2><p class="sub">Samjho, suno, phir ilaaj — yahi hamara tareeka hai</p>
+<div class="docgrid">
+<div class="doc"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dr Sharma"><div class="in"><h3>Dr. Meera Sharma</h3><div class="spec">MBBS, MD · General Physician</div><p>15 saal ka experience. BP, sugar, thakan aur roz-marra ki bimariyon ki expert.</p></div></div>
+<div class="doc"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr Verma" onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80'"><div class="in"><h3>Dr. Arjun Verma</h3><div class="spec">BDS · Dental Surgeon</div><p>Dard-rahit ilaaj, crown aur implants. Muskurahat wapas, bina darr ke.</p></div></div>
+</div></section>
+<section id="services" style="padding-top:0"><h2>Services & Fees</h2><p class="sub">Saaf fees — pehle bata denge, baad mein koi surprise nahi</p>
+<div class="services">
+<div class="svc"><div class="ic">🩺</div><h3>General OPD</h3><p>Bukhaar, khaansi, kamzori, BP-sugar follow-up.</p><div class="pr">Consultation ₹300</div></div>
+<div class="svc"><div class="ic">🦷</div><h3>Dental Care</h3><p>Safai, filling, crown, root canal.</p><div class="pr">Safai ₹800 se</div></div>
+<div class="svc"><div class="ic">🧪</div><h3>Lab Tests</h3><p>Blood test, sugar, thyroid — reporti WhatsApp par.</p><div class="pr">₹199 se shuru</div></div>
+<div class="svc"><div class="ic">💉</div><h3>Vaccination</h3><p>Bachcho aur bado ke saare teekey.</p><div class="pr">Cards par free entry</div></div>
+</div></section>
+<section style="padding-top:0"><h2>OPD Timings</h2><p class="sub">Token pehle book karne wale ko pehle number</p>
+<table><tr><th>Din</th><th>Subah</th><th>Shaam</th></tr>
+<tr><td>Somvaar – Shanivaar</td><td>9:00 AM – 1:00 PM</td><td>5:00 PM – 8:00 PM</td></tr>
+<tr><td>Ravivaar</td><td>10:00 AM – 2:00 PM</td><td>Band</td></tr></table></section>
+<section id="book" style="padding-top:0"><h2 style="text-align:center">Token Book Karo 🎟️</h2><p class="sub" style="text-align:center">Doctor chuno, time chuno — token number turant milega</p>
+<div class="bookbox">
+<label><b>Doctor chuno</b></label><select id="docSel"><option>Dr. Meera Sharma — General</option><option>Dr. Arjun Verma — Dental</option></select>
+<label><b>Time slot chuno</b></label><div class="slots" id="slots"></div>
+<button class="btn" style="width:100%" onclick="confirmBook()">Token Confirm Karo</button>
+<div id="msg"></div>
+<p style="text-align:center;color:#7d9a95;font-size:13px;margin-top:14px">Poora OPD token system (QR slip wala) chahiye? Gallery mein <b>MediBook demo</b> dekho — wahi system asal clinic mein lagta hai.</p></div></section>
+<footer>CarePoint Clinic · Station Road · Emergency: 88299-24189<br><a href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Clinic%20website%20template%20banwana%20hai" target="_blank" rel="noopener">Template order karne ke liye WhatsApp karo</a></footer>
+<script>
+const times=['9:00 AM','10:30 AM','12:00 PM','5:00 PM','6:00 PM','7:00 PM'];
+let sel='';
+document.getElementById('slots').innerHTML=times.map(t=>`<button class="slot" onclick="pick(this,'${t}')">${t}</button>`).join('');
+function pick(el,t){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('on'));el.classList.add('on');sel=t;}
+function confirmBook(){const m=document.getElementById('msg');m.style.display='block';
+ if(!sel){m.innerHTML='⚠️ Pehle ek time slot chuno.';return;}
+ const doc=document.getElementById('docSel').value.split(' —')[0];
+ const token='T-'+Math.floor(10+Math.random()*89);
+ const txt=`Namaste, mujhe ${doc} ke paas aaj ${sel} ka token chahiye. Mera token number: ${token}`;
+ m.innerHTML=`✅ Token mil gaya! <b>${token}</b> · ${doc} · Aaj ${sel}<br>Clinic aane se pehle WhatsApp par confirm kar do: <a href="https://wa.me/918829924189?text=${encodeURIComponent(txt)}" target="_blank">💬 WhatsApp par bhejo →</a>`;}
+</script></body></html>

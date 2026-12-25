@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SweetOven Bakery — Bakery Website Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#fdf6ee;color:#3d2417}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#3d2417;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;position:sticky;top:0;background:rgba(253,246,238,.92);backdrop-filter:blur(10px);z-index:5}
+.logo{font-weight:800;font-size:22px}.logo span{color:#c46a1b}
+nav{display:flex;gap:16px;font-size:14px;font-weight:600}
+.cart{background:#c46a1b;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px}
+.btn{display:inline-block;background:#c46a1b;color:#fff;padding:13px 26px;border-radius:999px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;padding:24px 5vw 44px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.03;letter-spacing:-.02em}
+.hero h1 em{color:#c46a1b;font-style:normal}
+.hero p{color:#7a5c46;margin:16px 0 24px;font-size:17px;line-height:1.6}
+.hero img{width:100%;height:440px;object-fit:cover;border-radius:28px}
+.btn2{display:inline-block;border:2px solid #3d2417;padding:11px 24px;border-radius:999px;font-weight:700;margin-left:10px}
+.chips{display:flex;gap:10px;padding:0 5vw;flex-wrap:wrap}
+.chip{border:1.5px solid #ecd9c2;background:#fff;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer}
+.chip.on{background:#3d2417;color:#fff;border-color:#3d2417}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:24px 5vw 44px}
+.card{background:#fff;border:1px solid #f0e0cc;border-radius:22px;overflow:hidden}
+.card img{width:100%;height:210px;object-fit:cover}
+.card .in{padding:16px}.card h3{font-size:17px}.card .cat{color:#a07c5f;font-size:13px;margin:4px 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;font-size:18px}
+.add{background:#c46a1b;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.about{margin:0 5vw 46px;background:#3d2417;color:#f7e8d8;border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.about img{width:100%;height:260px;object-fit:cover;border-radius:20px}
+.about h2{font-size:30px;margin-bottom:10px}.about p{line-height:1.7;opacity:.85}
+.about .row2{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+.about b{color:#ffb066;font-size:22px;display:block}
+footer{text-align:center;color:#93765e;padding:28px;font-size:14px;line-height:1.9}
+footer a{color:#c46a1b;font-weight:700}
+@media(max-width:800px){.hero,.about{grid-template-columns:1fr}.hero img{height:300px}nav{display:none}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<header><div class="logo">Sweet<span>Oven</span> 🧁</div><nav><a href="#">Home</a><a href="#menu">Menu</a><a href="#about">Hamari Kahani</a></nav><div class="cart">🛒 (<span id="cartN">0</span>) · ₹<span id="cartT">0</span></div></header>
+<section class="hero"><div><h1>Subah ki <em>taza</em> khushboo, garma-garam.</h1>
+<p>Har roz subah 7 baje fresh bread, cakes aur pastries. Birthday cake order karo — 1 din pehle batao, design aapka pasand ka milega.</p>
+<a class="btn" href="#menu">Menu Dekho →</a><a class="btn2" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Bakery%20website%20template%20chahiye%20-%20cake%20order%20wala%20design" target="_blank" rel="noopener">💬 WhatsApp Order</a></div>
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80" alt="Fresh baked bread"></section>
+<div class="chips" id="chips"><button class="chip on" data-f="all">Sab Kuch</button><button class="chip" data-f="cake">🎂 Cakes</button><button class="chip" data-f="bread">🍞 Breads</button><button class="chip" data-f="dessert">🍮 Desserts</button></div>
+<section class="grid" id="menu"></section>
+<section class="about" id="about"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=80" alt="Fresh desserts">
+<div><h2>2009 se sheher ki mithaas ❤️</h2><p>Dadi ke haath ke recipe se shuru hua chhota sa oven, aaj poore sheher ka favourite bakery hai. No preservatives — jo ghar nahi khilayenge, wo dukaan par nahi rakhenge.</p>
+<div class="row2"><div><b>15+</b><span>Saal ka tajurba</span></div><div><b>120+</b><span>Items roz fresh</span></div><div><b>4.9★</b><span>3,000+ reviews</span></div></div></div></section>
+<footer>SweetOven Bakery · Roz subah 7 – raat 9 · Birthday cakes 1 din pehle order karein<br><a href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Bakery%20website%20template%20chahiye" target="_blank" rel="noopener">💬 WhatsApp par Order Karo — 88299-24189</a></footer>
+<script>
+const items=[
+{n:"Chocolate Truffle Cake (1kg)",c:"cake",p:650,img:"photo-1578985545062-69928b1d9587",d:"Birthday special · ★4.9"},
+{n:"Fresh Butter Breads (400g)",c:"bread",p:120,img:"photo-1509440159596-0249088772ff",d:"Roz subah fresh · ★4.8"},
+{n:"Berry Dessert Cups (4pc)",c:"dessert",p:349,img:"photo-1558961363-fa8fdf82db35",d:"Seasonal berries · ★4.9"},
+{n:"Honey Pancake Stack",c:"dessert",p:249,img:"photo-1486427944299-d1955d23e34d",d:"Breakfast star · ★4.7"},
+{n:"Breakfast Pastry Combo",c:"bread",p:199,img:"photo-1556217477-d325251ece38",d:"Chai ke saath perfect · ★4.8"},
+{n:"Custom Photo Cake (1kg)",c:"cake",p:899,img:"photo-1578985545062-69928b1d9587",d:"Photo print wala · ★5.0"}];
+let cartN=0,cartT=0;
+function render(f){document.getElementById('menu').innerHTML=items.filter(i=>f==='all'||i.c===f).map(i=>
+`<div class="card"><img src="https://images.unsplash.com/${i.img}?auto=format&fit=crop&w=800&q=80" alt="${i.n}"><div class="in"><h3>${i.n}</h3><div class="cat">${i.d}</div><div class="row"><div class="price">₹${i.p}</div><button class="add" onclick="add(${i.p})">Add +</button></div></div></div>`).join('');}
+function add(p){cartN++;cartT+=p;document.getElementById('cartN').textContent=cartN;document.getElementById('cartT').textContent=cartT;}
+document.getElementById('chips').addEventListener('click',e=>{if(e.target.dataset.f){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');render(e.target.dataset.f);}});
+render('all');
+</script></body></html>
