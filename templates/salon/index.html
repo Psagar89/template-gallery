@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glow Studio Salon & Spa — Salon Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#fffaf6;color:#33241d}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#33241d;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.logo{font-weight:800;font-size:23px}.logo span{color:#d15b7a}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:#d15b7a;color:#fff;padding:13px 26px;border-radius:999px;font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:26px 5vw 46px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.03;letter-spacing:-.02em}
+.hero h1 em{color:#d15b7a;font-style:normal}
+.hero p{color:#7d685c;margin:16px 0 24px;font-size:17px}
+.hero img{width:100%;height:440px;object-fit:cover;border-radius:30px}
+section{padding:48px 5vw}
+h2{font-size:clamp(26px,4vw,40px);margin-bottom:6px}
+.sub{color:#8a7264;margin-bottom:26px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.svc{background:#fff;border:1px solid #f3e4da;border-radius:22px;padding:24px}
+.svc .ic{font-size:30px}.svc h3{margin:10px 0 6px}.svc p{color:#8a7264;font-size:14px;line-height:1.55}
+.svc .pr{font-weight:800;color:#d15b7a;margin-top:12px;font-size:18px}
+.price-list{background:#33241d;color:#f7ece4;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:8px 50px}
+.price-list .r{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #5b4438}
+.price-list b{color:#f2b8c6}
+.book{background:#fff;border:1px solid #f3e4da;border-radius:26px;padding:30px;max-width:720px;margin:auto}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.slot{border:1.5px solid #ecd9ca;background:#fff;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer}
+.slot.on{background:#d15b7a;color:#fff;border-color:#d15b7a}
+.book select{width:100%;padding:13px;border-radius:14px;border:1.5px solid #ecd9ca;font-size:16px;margin:8px 0 18px}
+#bookmsg{margin-top:16px;background:#fdf0f4;border-radius:16px;padding:16px;font-weight:600;color:#9c3350;display:none}
+footer{text-align:center;color:#96806f;padding:28px;font-size:14px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero img{height:300px}nav{display:none}.price-list{grid-template-columns:1fr}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<header><div class="logo">Glow<span>Studio</span> 💇‍♀️</div><nav><a href="#services">Services</a><a href="#prices">Price List</a><a href="#book">Appointment</a></nav><a class="btn" href="#book">Book Karo</a></header>
+<section class="hero" style="padding-top:10px"><div><h1>Beauty jo <em>roz</em> chamke ✨</h1>
+<p>Hair spa, bridal makeup, facial aur nail art — premium products aur expert stylists ke saath. Ladies special batches bhi available.</p>
+<a class="btn" href="#book">Appointment Book Karo →</a></div>
+<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" alt="Salon interior"></section>
+<section id="services"><h2>Hamari Services</h2><p class="sub">Har service ke saath free consultation.</p>
+<div class="services">
+<div class="svc"><div class="ic">💇‍♀️</div><h3>Hair Cut & Styling</h3><p>Latest hairstyles, layer cut, blowout — sabhi hair types ke liye.</p><div class="pr">₹499 se shuru</div></div>
+<div class="svc"><div class="ic">💄</div><h3>Bridal Makeup</h3><p>Haldi, mehndi, shaadi — HD aur airbrush makeup, premium brands.</p><div class="pr">₹8,999 se shuru</div></div>
+<div class="svc"><div class="ic">🧖‍♀️</div><h3>Facial & Cleanup</h3><p>Gold facial, hydra facial, tan removal — glowing skin guaranteed.</p><div class="pr">₹899 se shuru</div></div>
+<div class="svc"><div class="ic">💅</div><h3>Nail Art & Extension</h3><p>Gel nails, French tips, custom nail art designs.</p><div class="pr">₹699 se shuru</div></div>
+</div></section>
+<section id="prices"><h2>Price List</h2><p class="sub">Transparent pricing — koi extra charge nahi.</p>
+<div class="price-list">
+<div class="r"><span>Haircut + Wash</span><b>₹499</b></div><div class="r"><span>Keratin Treatment</span><b>₹3,999</b></div>
+<div class="r"><span>Global Hair Colour</span><b>₹2,499</b></div><div class="r"><span>Balayage / Highlights</span><b>₹3,499</b></div>
+<div class="r"><span>Gold Facial</span><b>₹1,499</b></div><div class="r"><span>Party Makeup</span><b>₹2,999</b></div>
+<div class="r"><span>Full Waxing (Rica)</span><b>₹1,299</b></div><div class="r"><span>Bridal Package</span><b>₹8,999+</b></div>
+</div></section>
+<section id="book"><h2 style="text-align:center">Appointment Book Karo 📅</h2><p class="sub" style="text-align:center">Slot chuno, service chuno — ho gaya!</p>
+<div class="book">
+<label><b>Service chuno</b></label><select id="svcSel"><option>Hair Cut & Styling — ₹499</option><option>Bridal Makeup — ₹8,999</option><option>Gold Facial — ₹1,499</option><option>Nail Art — ₹699</option><option>Keratin — ₹3,999</option></select>
+<label><b>Time slot chuno</b></label><div class="slots" id="slots"></div>
+<button class="btn" style="width:100%" onclick="confirmBook()">Confirm Appointment</button>
+<div id="bookmsg"></div></div></section>
+<footer>Glow Studio Salon & Spa · Roz subah 10 – raat 8 · ★ 4.9 (1,200+ reviews)</footer>
+<script>
+const times=['10:00 AM','11:30 AM','1:00 PM','3:00 PM','4:30 PM','6:00 PM','7:00 PM'];
+let sel='';
+document.getElementById('slots').innerHTML=times.map(t=>`<button class="slot" onclick="pick(this,'${t}')">${t}</button>`).join('');
+function pick(el,t){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('on'));el.classList.add('on');sel=t;}
+function confirmBook(){const m=document.getElementById('bookmsg');
+if(!sel){m.style.display='block';m.textContent='⚠️ Pehle ek time slot chuno.';return;}
+const svc=document.getElementById('svcSel').value;
+m.style.display='block';m.textContent='✅ Appointment booked! '+svc.split(' —')[0]+' · Aaj '+sel+' baje. Hum WhatsApp par confirm karenge.';}
+</script></body></html>

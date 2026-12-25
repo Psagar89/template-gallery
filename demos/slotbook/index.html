@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlotBook — Appointment Booking</title>
+<style>
+  :root{
+    --bg:#0c0d10; --panel:#131418; --panel2:#17181e; --line:#26272e;
+    --ink:#f3efe6; --muted:#9b9488; --acc:#2dd4bf; --acc-ink:#02211d;
+    --ok:#34d399; --warn:#f5b83d; --danger:#f87171; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+  .app{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+  header{display:flex;align-items:center;gap:12px;padding:6px 2px 16px}
+  .mark{width:44px;height:44px;border-radius:13px;background:var(--acc);color:var(--acc-ink);
+    display:grid;place-items:center;font-weight:800;font-size:16px}
+  header h1{margin:0;font-size:22px;letter-spacing:-.02em}
+  header p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+  .tag{margin-left:auto;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .tag b{color:var(--ok)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .tab{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+    color:var(--muted);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+  .tab.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .panel h2{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .hidden{display:none!important}
+  .biz{font-size:17px;font-weight:700;margin:0 0 4px}
+  .biz-sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:6px}
+  .svc{border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:12px;
+    cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+  .svc b{display:block;font-size:14px;margin-bottom:3px}
+  .svc span{color:var(--muted);font-size:12px}
+  .svc.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+  .dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:16px}
+  .date{flex:0 0 auto;width:58px;padding:9px 0 8px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+  .date small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+  .date b{display:block;font-size:16px;margin-top:2px}
+  .date.on{border-color:var(--acc);background:rgba(45,212,191,.12)}
+  .date.on small{color:var(--acc)}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 4px}
+  .slot{padding:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel2);
+    color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .slot.on{border-color:var(--acc);background:rgba(45,212,191,.16)}
+  .slot[disabled]{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+  .fld{margin:14px 0 10px}
+  .fld label{display:block;margin-bottom:5px;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted)}
+  .fld input{width:100%;padding:11px 12px;background:#0a0a0c;color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;outline:none}
+  .fld input:focus{border-color:rgba(45,212,191,.65)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:13px 16px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);
+    color:var(--acc-ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .btn:hover{filter:brightness(1.07)}
+  .btn-ghost{background:none;border:1px solid var(--line);color:var(--ink);width:auto;padding:9px 14px;font-size:13px;font-weight:600}
+  .btn-ghost:hover{border-color:#3a3b46;filter:none}
+  .msg{min-height:20px;margin:10px 2px 0;font-size:13.5px;color:var(--ok)}
+  .msg.err{color:var(--danger)}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:20px}
+  .stat span{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
+  .bk{border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:13px 14px;margin-bottom:9px}
+  .bk-top{display:flex;align-items:baseline;gap:8px}
+  .bk-top b{font-size:14.5px}
+  .bk-top .when{margin-left:auto;color:var(--acc);font-size:12.5px;font-weight:700;white-space:nowrap}
+  .bk-sub{color:var(--muted);font-size:12.5px;margin:3px 0 9px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.06em}
+  .pill-pending{background:rgba(245,184,61,.15);color:var(--warn);border:1px solid rgba(245,184,61,.4)}
+  .pill-done{background:rgba(52,211,153,.13);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+  .bk-actions{display:flex;gap:8px;margin-top:2px}
+  .mini{padding:7px 12px;font-size:12.5px;border-radius:9px;width:auto}
+  .empty{color:var(--muted);font-size:13.5px;padding:8px 2px}
+  .ghost-btn{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:4px 2px;margin-top:8px}
+  .ghost-btn:hover{color:var(--danger)}
+  footer{margin-top:20px;color:#6f685d;font-size:11.5px;text-align:center;line-height:1.6}
+  @media (max-width:480px){
+    .services{grid-template-columns:1fr 1fr}
+    .slots{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="mark">SB</div>
+    <div>
+      <h1>SlotBook</h1>
+      <p>Appointment booking — salon, clinic, tuition.</p>
+    </div>
+    <span class="tag"><b>●</b> Live demo</span>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tabCustomer" type="button">Customer view</button>
+    <button class="tab" id="tabOwner" type="button">Owner view</button>
+  </div>
+
+  <!-- Customer -->
+  <section class="panel" id="viewCustomer">
+    <p class="biz" id="bizName">Glow Studio Salon</p>
+    <p class="biz-sub">Service chuno, date aur time select karo — booking turant confirm.</p>
+
+    <h2>1 · Service</h2>
+    <div class="services" id="services"></div>
+
+    <h2 style="margin-top:18px">2 · Date</h2>
+    <div class="dates" id="dates"></div>
+
+    <h2 style="margin-top:8px">3 · Time slot</h2>
+    <div class="slots" id="slots"></div>
+
+    <div class="fld">
+      <label for="cName">Your name</label>
+      <input id="cName" type="text" placeholder="e.g. Priya Sharma">
+    </div>
+    <div class="fld">
+      <label for="cPhone">Mobile number</label>
+      <input id="cPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile">
+    </div>
+    <button class="btn" id="confirmBtn" type="button">Confirm booking</button>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+
+  <!-- Owner -->
+  <section class="panel hidden" id="viewOwner">
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>Bookings</span></div>
+      <div class="stat"><b id="stPending">0</b><span>Pending</span></div>
+      <div class="stat"><b id="stDone">0</b><span>Done</span></div>
+    </div>
+    <div class="fld" style="margin-top:0">
+      <label for="bizInput">Business name</label>
+      <input id="bizInput" type="text">
+    </div>
+    <h2 style="margin-top:16px">All bookings</h2>
+    <div id="bookings"></div>
+    <button class="ghost-btn" id="resetBtn" type="button">Reset demo data</button>
+  </section>
+
+  <footer>SlotBook demo — data saves only in this browser.<br>Production version adds SMS/WhatsApp confirmation, multiple staff aur online payment.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "slotbook_v1";
+  var MEM = {};
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return MEM[k] || null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){ MEM[k]=v; } }
+  };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  var SERVICES = [
+    {name:"Haircut", price:"₹299", dur:"30 min"},
+    {name:"Beard Trim + Shave", price:"₹199", dur:"20 min"},
+    {name:"Facial", price:"₹899", dur:"45 min"},
+    {name:"Hair Colour", price:"₹1,499", dur:"60 min"},
+    {name:"Manicure", price:"₹499", dur:"30 min"},
+    {name:"Head Massage", price:"₹399", dur:"25 min"}
+  ];
+  var SLOTS = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+  var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  var state = { business:"Glow Studio Salon", bookings:[] };
+  var sel = { service:0, date:"", time:"" };
+
+  function persist(){ store.set(KEY, JSON.stringify(state)); }
+  function load(){
+    try {
+      var raw = store.get(KEY); if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d.business) state.business = d.business;
+      if (Array.isArray(d.bookings)) state.bookings = d.bookings;
+    } catch(e){}
+  }
+  function pad(n){ return (n<10?"0":"") + n; }
+  function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function prettyDate(v){
+    var p = v.split("-"); var d = new Date(+p[0], +p[1]-1, +p[2]);
+    return DAYS[d.getDay()] + ", " + p[2] + "-" + p[1];
+  }
+
+  var svcEl = document.getElementById("services");
+  var datesEl = document.getElementById("dates");
+  var slotsEl = document.getElementById("slots");
+  var msgEl = document.getElementById("msg");
+
+  function renderServices(){
+    svcEl.innerHTML = SERVICES.map(function(s,i){
+      return '<button type="button" class="svc'+(i===sel.service?" on":"")+'" data-svc="'+i+'"><b>'+esc(s.name)+'</b><span>'+esc(s.price)+' · '+esc(s.dur)+'</span></button>';
+    }).join("");
+  }
+  function renderDates(){
+    var html = "";
+    for (var i=0;i<7;i++){
+      var d = new Date(); d.setDate(d.getDate()+i);
+      var v = ymd(d);
+      html += '<button type="button" class="date'+(v===sel.date?" on":"")+'" data-date="'+v+'"><small>'+(i===0?"Today":DAYS[d.getDay()])+'</small><b>'+d.getDate()+'</b></button>';
+    }
+    datesEl.innerHTML = html;
+  }
+  function isBooked(date,time){
+    return state.bookings.some(function(b){ return b.date===date && b.time===time; });
+  }
+  function renderSlots(){
+    slotsEl.innerHTML = SLOTS.map(function(t){
+      var booked = isBooked(sel.date,t);
+      return '<button type="button" class="slot'+(sel.time===t && !booked?" on":"")+'" data-time="'+t+'"'+(booked?" disabled":"")+'>'+t+'</button>';
+    }).join("");
+    if (sel.time && isBooked(sel.date,sel.time)) sel.time = "";
+  }
+  function say(t,err){ msgEl.textContent=t; msgEl.className="msg"+(err?" err":""); }
+
+  function renderOwner(){
+    var total = state.bookings.length;
+    var pending = state.bookings.filter(function(b){return b.status==="Pending";}).length;
+    document.getElementById("stTotal").textContent = total;
+    document.getElementById("stPending").textContent = pending;
+    document.getElementById("stDone").textContent = total - pending;
+    var el = document.getElementById("bookings");
+    if (!total){ el.innerHTML = '<p class="empty">Abhi koi booking nahi hai. Customer view se pehli booking karke dekho.</p>'; return; }
+    var sorted = state.bookings.slice().sort(function(a,b){
+      return (a.date+a.time) < (b.date+b.time) ? -1 : 1;
+    });
+    el.innerHTML = sorted.map(function(b){
+      var done = b.status==="Done";
+      return '<div class="bk"><div class="bk-top"><b>'+esc(b.name)+'</b>' +
+        '<span class="when">'+esc(prettyDate(b.date))+' · '+esc(b.time)+'</span></div>' +
+        '<p class="bk-sub">'+esc(b.service)+' · '+esc(b.phone)+' · <span class="pill '+(done?"pill-done":"pill-pending")+'">'+esc(b.status)+'</span></p>' +
+        '<div class="bk-actions">' +
+          '<button type="button" class="btn btn-ghost mini" data-toggle="'+b.id+'">'+(done?"Mark pending":"Mark done")+'</button>' +
+          '<button type="button" class="btn btn-ghost mini" data-delbk="'+b.id+'">Delete</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  function renderAll(){
+    document.getElementById("bizName").textContent = state.business;
+    document.getElementById("bizInput").value = state.business;
+    renderServices(); renderDates(); renderSlots(); renderOwner();
+  }
+
+  /* tabs */
+  var tabC = document.getElementById("tabCustomer"), tabO = document.getElementById("tabOwner");
+  tabC.addEventListener("click", function(){
+    tabC.classList.add("on"); tabO.classList.remove("on");
+    document.getElementById("viewCustomer").classList.remove("hidden");
+    document.getElementById("viewOwner").classList.add("hidden");
+  });
+  tabO.addEventListener("click", function(){
+    tabO.classList.add("on"); tabC.classList.remove("on");
+    document.getElementById("viewOwner").classList.remove("hidden");
+    document.getElementById("viewCustomer").classList.add("hidden");
+    renderOwner();
+  });
+
+  svcEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-svc]"); if(!b) return;
+    sel.service = +b.dataset.svc; renderServices(); say("");
+  });
+  datesEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-date]"); if(!b) return;
+    sel.date = b.dataset.date; sel.time = ""; renderDates(); renderSlots(); say("");
+  });
+  slotsEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-time]"); if(!b || b.disabled) return;
+    sel.time = b.dataset.time; renderSlots(); say("");
+  });
+
+  document.getElementById("confirmBtn").addEventListener("click", function(){
+    var name = document.getElementById("cName").value.trim();
+    var phone = document.getElementById("cPhone").value.replace(/\D/g,"");
+    if (!name){ say("Apna naam likho.", true); return; }
+    if (phone.length < 10){ say("Sahi mobile number daalo (kam se kam 10 digit).", true); return; }
+    if (!sel.time){ say("Pehle ek time slot select karo.", true); return; }
+    if (isBooked(sel.date, sel.time)){ say("Ye slot abhi-abhi book ho gaya. Dusra time chuno.", true); renderSlots(); return; }
+    var svcName = SERVICES[sel.service].name, dateStr = prettyDate(sel.date), timeStr = sel.time;
+    state.bookings.push({
+      id:Date.now(), service:svcName,
+      date:sel.date, time:timeStr, name:name, phone:phone, status:"Pending"
+    });
+    persist(); renderSlots(); renderOwner();
+    say("Booking confirm! " + svcName + " · " + dateStr + " · " + timeStr + ". Shop par milte hain, " + name.split(" ")[0] + "!");
+    document.getElementById("cName").value=""; document.getElementById("cPhone").value="";
+    sel.time=""; renderSlots();
+  });
+
+  document.getElementById("bookings").addEventListener("click", function(e){
+    var t = e.target.closest("[data-toggle]");
+    var d = e.target.closest("[data-delbk]");
+    if (t){
+      state.bookings.forEach(function(b){ if (b.id==t.dataset.toggle) b.status = b.status==="Done" ? "Pending" : "Done"; });
+      persist(); renderOwner(); renderSlots();
+    }
+    if (d){
+      state.bookings = state.bookings.filter(function(b){ return b.id != d.dataset.delbk; });
+      persist(); renderOwner(); renderSlots();
+    }
+  });
+
+  document.getElementById("bizInput").addEventListener("input", function(e){
+    state.business = e.target.value || "Your Business";
+    document.getElementById("bizName").textContent = state.business;
+    persist();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    state.bookings = []; persist(); renderOwner(); renderSlots(); say("Demo reset ho gaya.");
+  });
+
+  /* init */
+  load();
+  var now = new Date(); sel.date = ymd(now);
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IronPower Gym — Fitness Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#0c0d10;color:#f2f3f5}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#c8f31d;color:#111;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.02em}.logo span{color:#c8f31d}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:#c8f31d;color:#111;padding:14px 28px;border-radius:999px;font-weight:800}
+.hero{position:relative;padding:60px 5vw 90px;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.92),rgba(5,6,8,.45))}
+.hero .in{position:relative;max-width:640px}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:.98;font-weight:900;text-transform:uppercase}
+.hero h1 span{color:#c8f31d}
+.hero p{color:#c9ccd4;margin:18px 0 28px;font-size:17px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.stat{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 22px}
+.stat b{font-size:26px;color:#c8f31d;display:block}.stat span{font-size:13px;color:#b9bdc8}
+section{padding:56px 5vw}
+h2{font-size:clamp(28px,4vw,44px);font-weight:900;text-transform:uppercase;margin-bottom:8px}
+.sub{color:#9aa0ad;margin-bottom:30px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{border:1px solid #26282e;border-radius:24px;padding:28px;background:#141519}
+.plan.hot{border-color:#c8f31d;background:#181a12}
+.plan .pn{font-weight:800;letter-spacing:.08em;color:#c8f31d;font-size:13px}
+.plan .pp{font-size:42px;font-weight:900;margin:12px 0}.plan .pp small{font-size:15px;color:#9aa0ad}
+.plan li{margin:10px 0 10px 18px;color:#cfd3db}
+table{width:100%;border-collapse:collapse;background:#141519;border-radius:18px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #23252b;font-size:15px}
+th{background:#1b1c21;color:#c8f31d}
+.bmi{background:#141519;border:1px solid #26282e;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bmi input{width:100%;padding:14px;border-radius:14px;border:1px solid #2c2e35;background:#0e0f12;color:#fff;font-size:16px;margin:8px 0 16px}
+.bmi label{font-weight:700;font-size:14px}
+#bmires{font-size:20px;font-weight:800;color:#c8f31d}
+.cta{text-align:center;background:#c8f31d;color:#111;border-radius:28px;padding:46px;margin:0 5vw 60px}
+.cta h2{text-transform:none}.cta p{margin:10px 0 22px}
+.cta .btn{background:#111;color:#c8f31d}
+footer{text-align:center;color:#777d89;padding:26px;font-size:14px}
+@media(max-width:800px){nav{display:none}.bmi{grid-template-columns:1fr}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<header><div class="logo">IRON<span>POWER</span></div><nav><a href="#plans">Plans</a><a href="#time">Batch Timing</a><a href="#bmi">BMI Check</a></nav><a class="btn" href="#plans" style="padding:11px 22px">Join Karo</a></header>
+<section class="hero"><div class="in"><h1>Body banao,<br><span>bahane nahi.</span></h1>
+<p>Modern equipment, certified trainers aur sahi diet plan ke saath apna fitness goal pura karo. Pehla trial bilkul FREE.</p>
+<a class="btn" href="#plans">Free Trial Book Karo →</a>
+<div class="stats"><div class="stat"><b>500+</b><span>Happy Members</span></div><div class="stat"><b>12+</b><span>Expert Trainers</span></div><div class="stat"><b>4.9★</b><span>Google Rating</span></div></div></div></section>
+<section id="plans"><h2>Membership Plans</h2><p class="sub">Koi hidden charge nahi. Month-to-month cancel anytime.</p>
+<div class="plans">
+<div class="plan"><div class="pn">BASIC</div><div class="pp">₹999<small>/month</small></div><ul><li>Gym access (6 AM – 10 PM)</li><li>Cardio + weights zone</li><li>Locker facility</li></ul><a class="btn" href="#">Join Karo</a></div>
+<div class="plan hot"><div class="pn">PRO ⭐ MOST POPULAR</div><div class="pp">₹1,799<small>/month</small></div><ul><li>Sub kuch Basic mein</li><li>Personal diet chart</li><li>Group classes (Zumba, Yoga)</li><li>Steam & shower</li></ul><a class="btn" href="#">Join Karo</a></div>
+<div class="plan"><div class="pn">ELITE</div><div class="pp">₹2,999<small>/month</small></div><ul><li>Sub kuch Pro mein</li><li>1-on-1 personal trainer</li><li>Monthly body composition test</li></ul><a class="btn" href="#">Join Karo</a></div>
+</div></section>
+<section id="time"><h2>Batch Timings</h2><p class="sub">Subah aur shaam, dono batches available.</p>
+<table><tr><th>Batch</th><th>Time</th><th>Special</th></tr>
+<tr><td>Morning Batch</td><td>6:00 AM – 11:00 AM</td><td>Working professionals ke liye best</td></tr>
+<tr><td>Ladies Batch</td><td>11:00 AM – 1:00 PM</td><td>Female trainers available</td></tr>
+<tr><td>Evening Batch</td><td>4:00 PM – 10:00 PM</td><td>Zumba classes Tue/Thu</td></tr></table></section>
+<section id="bmi"><h2>Free BMI Check 🎯</h2><p class="sub">Apna weight aur height daalo, turant result dekho.</p>
+<div class="bmi"><div><label>Weight (kg)</label><input id="w" type="number" placeholder="e.g. 70"><label>Height (cm)</label><input id="h" type="number" placeholder="e.g. 175"><button class="btn" onclick="calc()">BMI Calculate Karo</button></div>
+<div><p id="bmires">Result yahan dikhega…</p><p id="bmitip" style="color:#9aa0ad;margin-top:12px;line-height:1.6"></p></div></div></section>
+<div class="cta"><h2>Aaj hi free trial lo 💪</h2><p>Pehli visit bilkul free — sirf walk-in karo ya call karo.</p><a class="btn" href="#">Call / WhatsApp Karo</a></div>
+<footer>© IronPower Gym · Subah 6 – Raat 10 · Har din open</footer>
+<script>
+function calc(){const w=+document.getElementById('w').value,h=+document.getElementById('h').value/100;
+if(!w||!h){document.getElementById('bmires').textContent='Pehle weight aur height daalo.';return;}
+const bmi=(w/(h*h)).toFixed(1);let cat,tip;
+if(bmi<18.5){cat='Underweight';tip='Thoda muscle gain karna hoga — humara Pro plan + diet chart iske liye perfect hai.';}
+else if(bmi<25){cat='Normal ✅';tip='Bahut badhiya! Ab muscle tone karne ke liye training shuru karo.';}
+else if(bmi<30){cat='Overweight';tip='Chinta mat karo — sahi plan se 2-3 mahine mein visible change aayega. Free trial se shuru karo.';}
+else{cat='Obese';tip='Humari team aapko personally guide karegi. Aaj hi free trial book karo.';}
+document.getElementById('bmires').textContent='BMI: '+bmi+' — '+cat;
+document.getElementById('bmitip').textContent=tip;}
+</script></body></html>

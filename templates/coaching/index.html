@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuccessPoint Coaching — Institute Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#f4f7fe;color:#16213c}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#16213c;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px rgba(22,33,60,.06)}
+.logo{font-weight:800;font-size:22px}.logo span{color:#2563eb}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:#2563eb;color:#fff;padding:13px 26px;border-radius:12px;font-weight:700}
+.topbar{background:#16213c;color:#cfe0ff;text-align:center;font-size:13px;padding:9px}
+.hero{background:linear-gradient(135deg,#16213c,#1e3a8a);color:#fff;padding:56px 5vw 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05}
+.hero h1 span{color:#fbbf24}
+.hero p{color:#bfd1f8;margin:16px 0 26px;font-size:17px;line-height:1.6}
+.hero img{width:100%;height:360px;object-fit:cover;border-radius:24px;border:4px solid rgba(255,255,255,.25)}
+.notice{background:#fef3c7;border:1px solid #f59e0b;color:#92400e;border-radius:14px;padding:13px 18px;font-weight:600;margin:0 5vw;transform:translateY(-24px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding:6px 5vw 40px;text-align:center}
+.stat{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(22,33,60,.07)}
+.stat b{font-size:30px;color:#2563eb;display:block}.stat span{color:#64748b;font-size:14px}
+section{padding:44px 5vw}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+.sub{color:#64748b;margin-bottom:26px}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.course{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 24px rgba(22,33,60,.06);border-top:5px solid #2563eb}
+.course h3{margin-bottom:8px}.course p{color:#64748b;font-size:14px;line-height:1.6}
+.course .pr{font-weight:800;font-size:20px;margin-top:14px;color:#16213c}.course .pr small{color:#94a3b8;font-weight:400}
+.formbox{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:#fff;border-radius:24px;padding:34px;box-shadow:0 12px 34px rgba(22,33,60,.09)}
+.formbox input,.formbox select{width:100%;padding:14px;border:1.5px solid #dbe4f3;border-radius:12px;font-size:16px;margin:7px 0 16px}
+.formbox label{font-weight:700;font-size:14px}
+#msg{margin-top:14px;font-weight:700;color:#15803d;display:none;background:#f0fdf4;padding:14px;border-radius:12px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.res{background:#fff;border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px rgba(22,33,60,.06)}
+.ava{width:54px;height:54px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+footer{text-align:center;color:#7c8aa5;padding:28px;font-size:14px}
+@media(max-width:850px){.hero,.formbox{grid-template-columns:1fr}nav{display:none}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<div class="topbar">📞 98765-43210 · 📍 Station Road, Near Bus Stand · Mon–Sat 8AM–8PM</div>
+<header><div class="logo">🎓 Success<span>Point</span></div><nav><a href="#courses">Courses</a><a href="#results">Results</a><a href="#admission">Admission</a></nav><a class="btn" href="#admission">Free Demo Class</a></header>
+<section class="hero" style="padding-top:56px"><div><h1>Padho sahi se,<br><span>selection pakka.</span></h1>
+<p>Class 6–12, JEE aur NEET ke liye expert teachers, chhote batches aur har hafte test series. 15 saal ka bharosa, 2,000+ selections.</p>
+<a class="btn" href="#admission" style="background:#fbbf24;color:#16213c">Free Demo Class Book Karo →</a></div>
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Students studying together"></section>
+<div class="notice">🎉 New Session Admission Open! Pehle 50 students ko 30% scholarship — sirf is mahine.</div>
+<div class="stats"><div class="stat"><b>15+</b><span>Saal ka experience</span></div><div class="stat"><b>2,000+</b><span>Selections</span></div><div class="stat"><b>98%</b><span>Board success rate</span></div><div class="stat"><b>25</b><span>Students per batch</span></div></div>
+<section id="courses"><h2>Hamare Courses</h2><p class="sub">Har class aur har budget ke liye batch available.</p>
+<div class="courses">
+<div class="course"><h3>📚 Class 6–10 Foundation</h3><p>Maths, Science, English, SST — school syllabus + olympiad taiyaari. Roz homework check.</p><div class="pr">₹1,499<small>/month</small></div></div>
+<div class="course" style="border-top-color:#f59e0b"><h3>🎯 Class 11–12 Science (JEE/NEET)</h3><p>Physics, Chemistry, Maths/Bio — IIT-JEE aur NEET ke liye special batch, weekly mock tests.</p><div class="pr">₹3,499<small>/month</small></div></div>
+<div class="course" style="border-top-color:#16a34a"><h3>💼 Commerce (Class 11–12)</h3><p>Accounts, Business, Economics — CA foundation ki neev yahin se banti hai.</p><div class="pr">₹2,499<small>/month</small></div></div>
+<div class="course" style="border-top-color:#db2777"><h3>🗣️ Spoken English + Computer</h3><p>3 mahine ka course — interview aur job ke liye ready. Certificate milega.</p><div class="pr">₹999<small>/month</small></div></div>
+</div></section>
+<section id="results"><h2>Topper Results 🏆</h2><p class="sub">Pichhle saal ke hamare stars.</p>
+<div class="results">
+<div class="res"><div class="ava">AS</div><div><b>Anjali Sharma</b><br><span style="color:#64748b">Class 12 — 98.2% Board</span></div></div>
+<div class="res"><div class="ava" style="background:#16a34a">RK</div><div><b>Rahul Kumar</b><br><span style="color:#64748b">NEET — MBBS Govt. Seat</span></div></div>
+<div class="res"><div class="ava" style="background:#f59e0b">PV</div><div><b>Priya Verma</b><br><span style="color:#64748b">JEE Mains — 97.4 Percentile</span></div></div>
+<div class="res"><div class="ava" style="background:#db2777">AM</div><div><b>Aman Gupta</b><br><span style="color:#64748b">Class 10 — 96.8% Board</span></div></div>
+</div></section>
+<section id="admission"><h2>Admission Enquiry 📝</h2><p class="sub">Form bharo — hum 2 ghante mein call karenge. Pehli class bilkul free.</p>
+<div class="formbox"><div>
+<label>Student ka Naam</label><input id="fn" placeholder="e.g. Rohit Singh">
+<label>Mobile Number</label><input id="fp" type="tel" placeholder="10-digit number">
+<label>Kaunsa Course?</label><select id="fc"><option>Class 6–10 Foundation</option><option>Class 11–12 Science (JEE/NEET)</option><option>Commerce 11–12</option><option>Spoken English + Computer</option></select>
+<button class="btn" style="width:100%" onclick="submitForm()">Free Demo Class Book Karo</button><div id="msg"></div></div>
+<div><h3 style="margin-bottom:14px;font-size:20px">Kyun SuccessPoint hi?</h3>
+<p style="color:#475569;line-height:2">✅ Chhote batches — har bachche par dhyan<br>✅ Har Sunday ko test + parent ko report<br>✅ Doubt-clearing sessions roz shaam<br>✅ Fees aasan installments mein<br>✅ Purane students ke liye reference discount</p></div></div></section>
+<footer>© SuccessPoint Coaching Institute · Station Road · Call: 98765-43210</footer>
+<script>
+function submitForm(){const n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim(),c=document.getElementById('fc').value,m=document.getElementById('msg');
+m.style.display='block';
+if(n.length<3||p.length<10){m.style.color='#b91c1c';m.style.background='#fef2f2';m.textContent='⚠️ Sahi naam aur 10-digit mobile number daalo.';return;}
+m.style.color='#15803d';m.style.background='#f0fdf4';m.textContent='✅ Dhanyavaad '+n+'! '+c+' ki free demo class book ho gayi. Hum '+p+' par jald call karenge.';}
+</script></body></html>

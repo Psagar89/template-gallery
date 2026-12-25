@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeeBook — School Fee Receipt with UPI QR</title>
+<style>
+  :root{
+    --bg:#0c0d10; --panel:#131418; --panel2:#17181e; --line:#26272e;
+    --ink:#f3efe6; --muted:#9b9488; --acc:#a78bfa; --acc-ink:#1c1038;
+    --ok:#34d399; --warn:#f5b83d; --danger:#f87171; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+  .app{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+  header{display:flex;align-items:center;gap:12px;padding:6px 2px 18px}
+  .mark{width:44px;height:44px;border-radius:13px;background:var(--acc);color:var(--acc-ink);
+    display:grid;place-items:center;font-weight:800;font-size:16px}
+  header h1{margin:0;font-size:22px;letter-spacing:-.02em}
+  header p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+  .tag{margin-left:auto;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .tag b{color:var(--ok)}
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .panel h2{margin:0 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .fld{margin-bottom:12px}
+  .fld label{display:block;margin-bottom:5px;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted)}
+  .fld input,.fld select{width:100%;padding:10px 12px;background:#0a0a0c;color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;outline:none}
+  .fld input:focus,.fld select:focus{border-color:rgba(167,139,250,.65)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;
+    font-size:13.5px;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:#3a3b46}
+  .btn-acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+  .btn-acc:hover{border-color:var(--acc);filter:brightness(1.06)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .ghost-btn{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:4px 2px}
+  .ghost-btn:hover{color:var(--danger)}
+  .msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--ok)}
+  .msg.err{color:var(--danger)}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px}
+  .stat{background:#0e0f12;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center}
+  .stat b{display:block;font-size:17px}
+  .stat span{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+  .rec{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);
+    border-radius:10px;margin-bottom:8px;background:#0e0f12}
+  .rec .who{flex:1;min-width:0}
+  .rec .who b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec .who span{color:var(--muted);font-size:11.5px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700}
+  .pill-paid{background:rgba(52,211,153,.13);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+  .pill-pending{background:rgba(245,184,61,.13);color:var(--warn);border:1px solid rgba(245,184,61,.4)}
+  .mini{padding:6px 10px;font-size:12px;border-radius:8px}
+  .empty{color:var(--muted);font-size:13px;padding:4px 0}
+  /* Receipt paper */
+  .receipt{background:#fdfcf8;color:#191812;border-radius:10px;padding:24px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .rc-head{text-align:center;border-bottom:2px solid #191812;padding-bottom:12px}
+  .rc-head h3{margin:0;font-size:20px;letter-spacing:-.01em}
+  .rc-head p{margin:3px 0 0;font-size:12px;color:#55534a}
+  .rc-title{text-align:center;font-size:12px;font-weight:800;letter-spacing:.22em;margin:13px 0 4px}
+  .rc-meta{display:flex;justify-content:space-between;font-size:12px;color:#55534a;margin-bottom:12px}
+  .rc-meta b{color:#191812}
+  .rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;font-size:13.5px;margin-bottom:14px}
+  .rc-grid span{color:#55534a;font-size:11.5px;display:block;text-transform:uppercase;letter-spacing:.06em}
+  .rc-amt{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid #191812;border-bottom:1px solid #e6e2d4;padding:10px 0}
+  .rc-amt .lbl{font-size:12px;color:#55534a;text-transform:uppercase;letter-spacing:.07em}
+  .rc-amt .val{font-size:24px;font-weight:800}
+  .stamp{display:inline-block;padding:4px 12px;border:2px solid;border-radius:6px;font-weight:800;
+    letter-spacing:.14em;font-size:12px;transform:rotate(-3deg)}
+  .stamp-paid{color:#0f7a4d;border-color:#0f7a4d}
+  .stamp-pending{color:#9a6a08;border-color:#c98f1b}
+  .qr-wrap{margin:16px auto 4px;max-width:196px;text-align:center}
+  .qr-box{background:#fff;border:1.5px solid #191812;border-radius:10px;padding:10px}
+  .qr-box svg{width:100%;height:auto;display:block}
+  .qr-empty{font-size:12px;color:#777;padding:26px 8px;text-align:center}
+  .qr-cap{font-size:12px;font-weight:700;margin-top:8px}
+  .upi-id{font-size:12px;color:#55534a;text-align:center;margin-top:3px;word-break:break-all}
+  .rc-foot{margin-top:16px;border-top:1px dashed #b9b29c;padding-top:10px;
+    display:flex;justify-content:space-between;font-size:11.5px;color:#55534a}
+  footer{margin-top:22px;color:#6f685d;font-size:11.5px;text-align:center;line-height:1.6}
+  @media (max-width:820px){ .layout{grid-template-columns:1fr} }
+  @media print{
+    body{background:#fff}
+    .app>header,.editor,.app>footer,.preview .btn-row,.preview>h2{display:none!important}
+    .layout{display:block}
+    .panel.preview{background:none;border:0;padding:0}
+    .receipt{box-shadow:none;border-radius:0;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="mark">FB</div>
+    <div>
+      <h1>FeeBook</h1>
+      <p>School fee receipts with UPI QR — scan karo, fee bharo.</p>
+    </div>
+    <span class="tag"><b>●</b> Live demo</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor">
+      <div class="stats">
+        <div class="stat"><b id="stCollected">₹0</b><span>Collected</span></div>
+        <div class="stat"><b id="stPending">₹0</b><span>Pending</span></div>
+        <div class="stat"><b id="stCount">0</b><span>Records</span></div>
+      </div>
+
+      <h2>School settings</h2>
+      <div class="fld">
+        <label for="sName">School name</label>
+        <input id="sName" type="text" placeholder="Demo Public School">
+      </div>
+      <div class="grid2">
+        <div class="fld">
+          <label for="sUpi">School UPI ID</label>
+          <input id="sUpi" type="text" placeholder="school@okhdfc">
+        </div>
+        <div class="fld">
+          <label for="sPhone">School phone</label>
+          <input id="sPhone" type="tel" placeholder="0141-000000">
+        </div>
+      </div>
+
+      <h2 style="margin-top:18px">Fee receipt</h2>
+      <div class="grid2">
+        <div class="fld">
+          <label for="stName">Student name</label>
+          <input id="stName" type="text" placeholder="e.g. Aarav Sharma">
+        </div>
+        <div class="fld">
+          <label for="stRoll">Roll no.</label>
+          <input id="stRoll" type="text" placeholder="12">
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="fld">
+          <label for="feeMonth">Month</label>
+          <select id="feeMonth"></select>
+        </div>
+        <div class="fld">
+          <label for="feeYear">Year</label>
+          <input id="feeYear" type="number" min="2024" max="2035">
+        </div>
+        <div class="fld">
+          <label for="stClass">Class</label>
+          <select id="stClass">
+            <option>Nursery</option><option>KG</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            <option selected>6</option><option>7</option><option>8</option><option>9</option>
+            <option>10</option><option>11</option><option>12</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="fld">
+          <label for="amt">Fee amount (₹)</label>
+          <input id="amt" type="number" min="1" value="2500">
+        </div>
+        <div class="fld">
+          <label for="payStatus">Status</label>
+          <select id="payStatus">
+            <option value="Pending" selected>Pending — QR se bharo</option>
+            <option value="Paid">Paid — cash/UPI done</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-acc" id="saveBtn" type="button">Save record</button>
+        <button class="btn" id="newBtn" type="button">New receipt</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+
+      <h2 style="margin-top:20px">Fee records</h2>
+      <div id="records"></div>
+      <button class="ghost-btn" id="resetBtn" type="button">Reset demo data</button>
+    </section>
+
+    <section class="panel preview">
+      <h2>Receipt preview</h2>
+      <div class="receipt" id="receipt"></div>
+      <div class="btn-row">
+        <button class="btn btn-acc" id="printBtn" type="button">Print receipt</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>FeeBook demo — data saves only in this browser.<br>QR is a real UPI payment QR (works with GPay/PhonePe/Paytm with this demo UPI ID). Production version adds student login, SMS reminders aur online reconciliation.</footer>
+</div>
+
+<script>(()=>{var K=function(e,c){let i=e,h=Q[c],n=null,t=0,d=null,y=[],m={},p=function(s,f){t=i*4+17,n=function(o){let u=new Array(o);for(let a=0;a<o;a+=1){u[a]=new Array(o);for(let w=0;w<o;w+=1)u[a][w]=null}return u}(t),g(0,0),g(t-7,0),g(0,t-7),E(),N(),I(s,f),i>=7&&P(s),d==null&&(d=dt(i,h,y)),R(d,f)},g=function(s,f){for(let o=-1;o<=7;o+=1)if(!(s+o<=-1||t<=s+o))for(let u=-1;u<=7;u+=1)f+u<=-1||t<=f+u||(0<=o&&o<=6&&(u==0||u==6)||0<=u&&u<=6&&(o==0||o==6)||2<=o&&o<=4&&2<=u&&u<=4?n[s+o][f+u]=!0:n[s+o][f+u]=!1)},_=function(){let s=0,f=0;for(let o=0;o<8;o+=1){p(!0,o);let u=F.getLostPoint(m);(o==0||s>u)&&(s=u,f=o)}return f},N=function(){for(let s=8;s<t-8;s+=1)n[s][6]==null&&(n[s][6]=s%2==0);for(let s=8;s<t-8;s+=1)n[6][s]==null&&(n[6][s]=s%2==0)},E=function(){let s=F.getPatternPosition(i);for(let f=0;f<s.length;f+=1)for(let o=0;o<s.length;o+=1){let u=s[f],a=s[o];if(n[u][a]==null)for(let w=-2;w<=2;w+=1)for(let v=-2;v<=2;v+=1)w==-2||w==2||v==-2||v==2||w==0&&v==0?n[u+w][a+v]=!0:n[u+w][a+v]=!1}},P=function(s){let f=F.getBCHTypeNumber(i);for(let o=0;o<18;o+=1){let u=!s&&(f>>o&1)==1;n[Math.floor(o/3)][o%3+t-8-3]=u}for(let o=0;o<18;o+=1){let u=!s&&(f>>o&1)==1;n[o%3+t-8-3][Math.floor(o/3)]=u}},I=function(s,f){let o=h<<3|f,u=F.getBCHTypeInfo(o);for(let a=0;a<15;a+=1){let w=!s&&(u>>a&1)==1;a<6?n[a][8]=w:a<8?n[a+1][8]=w:n[t-15+a][8]=w}for(let a=0;a<15;a+=1){let w=!s&&(u>>a&1)==1;a<8?n[8][t-a-1]=w:a<9?n[8][15-a-1+1]=w:n[8][15-a-1]=w}n[t-8][8]=!s},R=function(s,f){let o=-1,u=t-1,a=7,w=0,v=F.getMaskFunction(f);for(let M=t-1;M>0;M-=2)for(M==6&&(M-=1);;){for(let B=0;B<2;B+=1)if(n[u][M-B]==null){let D=!1;w<s.length&&(D=(s[w]>>>a&1)==1),v(u,M-B)&&(D=!D),n[u][M-B]=D,a-=1,a==-1&&(w+=1,a=7)}if(u+=o,u<0||t<=u){u-=o,o=-o;break}}},ht=function(s,f){let o=0,u=0,a=0,w=new Array(f.length),v=new Array(f.length);for(let b=0;b<f.length;b+=1){let C=f[b].dataCount,L=f[b].totalCount-C;u=Math.max(u,C),a=Math.max(a,L),w[b]=new Array(C);for(let S=0;S<w[b].length;S+=1)w[b][S]=255&s.getBuffer()[S+o];o+=C;let X=F.getErrorCorrectPolynomial(L),W=J(w[b],X.getLength()-1).mod(X);v[b]=new Array(X.getLength()-1);for(let S=0;S<v[b].length;S+=1){let z=S+W.getLength()-v[b].length;v[b][S]=z>=0?W.getAt(z):0}}let M=0;for(let b=0;b<f.length;b+=1)M+=f[b].totalCount;let B=new Array(M),D=0;for(let b=0;b<u;b+=1)for(let C=0;C<f.length;C+=1)b<w[C].length&&(B[D]=w[C][b],D+=1);for(let b=0;b<a;b+=1)for(let C=0;C<f.length;C+=1)b<v[C].length&&(B[D]=v[C][b],D+=1);return B},dt=function(s,f,o){let u=tt.getRSBlocks(s,f),a=et();for(let v=0;v<o.length;v+=1){let M=o[v];a.put(M.getMode(),4),a.put(M.getLength(),F.getLengthInBits(M.getMode(),s)),M.write(a)}let w=0;for(let v=0;v<u.length;v+=1)w+=u[v].dataCount;if(a.getLengthInBits()>w*8)throw"code length overflow. ("+a.getLengthInBits()+">"+w*8+")";for(a.getLengthInBits()+4<=w*8&&a.put(0,4);a.getLengthInBits()%8!=0;)a.putBit(!1);for(;!(a.getLengthInBits()>=w*8||(a.put(236,8),a.getLengthInBits()>=w*8));)a.put(17,8);return ht(a,u)};m.addData=function(s,f){f=f||"Byte";let o=null;switch(f){case"Numeric":o=pt(s);break;case"Alphanumeric":o=wt(s);break;case"Byte":o=yt(s);break;case"Kanji":o=mt(s);break;default:throw"mode:"+f}y.push(o),d=null},m.isDark=function(s,f){if(s<0||t<=s||f<0||t<=f)throw s+","+f;return n[s][f]},m.getModuleCount=function(){return t},m.make=function(){if(i<1){let s=1;for(;s<40;s++){let f=tt.getRSBlocks(s,h),o=et();for(let a=0;a<y.length;a++){let w=y[a];o.put(w.getMode(),4),o.put(w.getLength(),F.getLengthInBits(w.getMode(),s)),w.write(o)}let u=0;for(let a=0;a<f.length;a++)u+=f[a].dataCount;if(o.getLengthInBits()<=u*8)break}i=s}p(!1,_())},m.createTableTag=function(s,f){s=s||2,f=typeof f>"u"?s*4:f;let o="";o+='<table style="',o+=" border-width: 0px; border-style: none;",o+=" border-collapse: collapse;",o+=" padding: 0px; margin: "+f+"px;",o+='">',o+="<tbody>";for(let u=0;u<m.getModuleCount();u+=1){o+="<tr>";for(let a=0;a<m.getModuleCount();a+=1)o+='<td style="',o+=" border-width: 0px; border-style: none;",o+=" border-collapse: collapse;",o+=" padding: 0px; margin: 0px;",o+=" width: "+s+"px;",o+=" height: "+s+"px;",o+=" background-color: ",o+=m.isDark(u,a)?"#000000":"#ffffff",o+=";",o+='"/>';o+="</tr>"}return o+="</tbody>",o+="</table>",o},m.createSvgTag=function(s,f,o,u){let a={};typeof arguments[0]=="object"&&(a=arguments[0],s=a.cellSize,f=a.margin,o=a.alt,u=a.title),s=s||2,f=typeof f>"u"?s*4:f,o=typeof o=="string"?{text:o}:o||{},o.text=o.text||null,o.id=o.text?o.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;let w=m.getModuleCount()*s+f*2,v,M,B,D,b="",C;for(C="l"+s+",0 0,"+s+" -"+s+",0 0,-"+s+"z ",b+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',b+=a.scalable?"":' width="'+w+'px" height="'+w+'px"',b+=' viewBox="0 0 '+w+" "+w+'" ',b+=' preserveAspectRatio="xMinYMin meet"',b+=u.text||o.text?' role="img" aria-labelledby="'+j([u.id,o.id].join(" ").trim())+'"':"",b+=">",b+=u.text?'<title id="'+j(u.id)+'">'+j(u.text)+"</title>":"",b+=o.text?'<description id="'+j(o.id)+'">'+j(o.text)+"</description>":"",b+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',b+='<path d="',B=0;B<m.getModuleCount();B+=1)for(D=B*s+f,v=0;v<m.getModuleCount();v+=1)m.isDark(B,v)&&(M=v*s+f,b+="M"+M+","+D+C);return b+='" stroke="transparent" fill="black"/>',b+="</svg>",b},m.createDataURL=function(s,f){s=s||2,f=typeof f>"u"?s*4:f;let o=m.getModuleCount()*s+f*2,u=f,a=o-f;return At(o,o,function(w,v){if(u<=w&&w<a&&u<=v&&v<a){let M=Math.floor((w-u)/s),B=Math.floor((v-u)/s);return m.isDark(B,M)?0:1}else return 1})},m.createImgTag=function(s,f,o){s=s||2,f=typeof f>"u"?s*4:f;let u=m.getModuleCount()*s+f*2,a="";return a+="<img",a+=' src="',a+=m.createDataURL(s,f),a+='"',a+=' width="',a+=u,a+='"',a+=' height="',a+=u,a+='"',o&&(a+=' alt="',a+=j(o),a+='"'),a+="/>",a};let j=function(s){let f="";for(let o=0;o<s.length;o+=1){let u=s.charAt(o);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},gt=function(s){s=typeof s>"u"?1*2:s;let o=m.getModuleCount()*1+s*2,u=s,a=o-s,w,v,M,B,D,b={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},C={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},L="";for(w=0;w<o;w+=2){for(M=Math.floor((w-u)/1),B=Math.floor((w+1-u)/1),v=0;v<o;v+=1)D="\u2588",u<=v&&v<a&&u<=w&&w<a&&m.isDark(M,Math.floor((v-u)/1))&&(D=" "),u<=v&&v<a&&u<=w+1&&w+1<a&&m.isDark(B,Math.floor((v-u)/1))?D+=" ":D+="\u2588",L+=s<1&&w+1>=a?C[D]:b[D];L+=`
+`}return o%2&&s>0?L.substring(0,L.length-o-1)+Array(o+1).join("\u2580"):L.substring(0,L.length-1)};return m.createASCII=function(s,f){if(s=s||1,s<2)return gt(f);s-=1,f=typeof f>"u"?s*2:f;let o=m.getModuleCount()*s+f*2,u=f,a=o-f,w,v,M,B,D=Array(s+1).join("\u2588\u2588"),b=Array(s+1).join("  "),C="",L="";for(w=0;w<o;w+=1){for(M=Math.floor((w-u)/s),L="",v=0;v<o;v+=1)B=1,u<=v&&v<a&&u<=w&&w<a&&m.isDark(M,Math.floor((v-u)/s))&&(B=0),L+=B?D:b;for(M=0;M<s;M+=1)C+=L+`
+`}return C.substring(0,C.length-1)},m.renderTo2dContext=function(s,f){f=f||2;let o=m.getModuleCount();for(let u=0;u<o;u++)for(let a=0;a<o;a++)s.fillStyle=m.isDark(u,a)?"black":"white",s.fillRect(a*f,u*f,f,f)},m};K.stringToBytes=function(e){let c=[];for(let l=0;l<e.length;l+=1){let r=e.charCodeAt(l);c.push(r&255)}return c};K.createStringToBytes=function(e,c){let l=function(){let i=bt(e),h=function(){let d=i.read();if(d==-1)throw"eof";return d},n=0,t={};for(;;){let d=i.read();if(d==-1)break;let y=h(),m=h(),p=h(),g=String.fromCharCode(d<<8|y),_=m<<8|p;t[g]=_,n+=1}if(n!=c)throw n+" != "+c;return t}(),r=63;return function(i){let h=[];for(let n=0;n<i.length;n+=1){let t=i.charCodeAt(n);if(t<128)h.push(t);else{let d=l[i.charAt(n)];typeof d=="number"?(d&255)==d?h.push(d):(h.push(d>>>8),h.push(d&255)):h.push(r)}}return h}};var T={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},Q={L:1,M:0,Q:3,H:2},U={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},F=function(){let e=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],c=1335,l=7973,r=21522,i={},h=function(n){let t=0;for(;n!=0;)t+=1,n>>>=1;return t};return i.getBCHTypeInfo=function(n){let t=n<<10;for(;h(t)-h(c)>=0;)t^=c<<h(t)-h(c);return(n<<10|t)^r},i.getBCHTypeNumber=function(n){let t=n<<12;for(;h(t)-h(l)>=0;)t^=l<<h(t)-h(l);return n<<12|t},i.getPatternPosition=function(n){return e[n-1]},i.getMaskFunction=function(n){switch(n){case U.PATTERN000:return function(t,d){return(t+d)%2==0};case U.PATTERN001:return function(t,d){return t%2==0};case U.PATTERN010:return function(t,d){return d%3==0};case U.PATTERN011:return function(t,d){return(t+d)%3==0};case U.PATTERN100:return function(t,d){return(Math.floor(t/2)+Math.floor(d/3))%2==0};case U.PATTERN101:return function(t,d){return t*d%2+t*d%3==0};case U.PATTERN110:return function(t,d){return(t*d%2+t*d%3)%2==0};case U.PATTERN111:return function(t,d){return(t*d%3+(t+d)%2)%2==0};default:throw"bad maskPattern:"+n}},i.getErrorCorrectPolynomial=function(n){let t=J([1],0);for(let d=0;d<n;d+=1)t=t.multiply(J([1,H.gexp(d)],0));return t},i.getLengthInBits=function(n,t){if(1<=t&&t<10)switch(n){case T.MODE_NUMBER:return 10;case T.MODE_ALPHA_NUM:return 9;case T.MODE_8BIT_BYTE:return 8;case T.MODE_KANJI:return 8;default:throw"mode:"+n}else if(t<27)switch(n){case T.MODE_NUMBER:return 12;case T.MODE_ALPHA_NUM:return 11;case T.MODE_8BIT_BYTE:return 16;case T.MODE_KANJI:return 10;default:throw"mode:"+n}else if(t<41)switch(n){case T.MODE_NUMBER:return 14;case T.MODE_ALPHA_NUM:return 13;case T.MODE_8BIT_BYTE:return 16;case T.MODE_KANJI:return 12;default:throw"mode:"+n}else throw"type:"+t},i.getLostPoint=function(n){let t=n.getModuleCount(),d=0;for(let p=0;p<t;p+=1)for(let g=0;g<t;g+=1){let _=0,N=n.isDark(p,g);for(let E=-1;E<=1;E+=1)if(!(p+E<0||t<=p+E))for(let P=-1;P<=1;P+=1)g+P<0||t<=g+P||E==0&&P==0||N==n.isDark(p+E,g+P)&&(_+=1);_>5&&(d+=3+_-5)}for(let p=0;p<t-1;p+=1)for(let g=0;g<t-1;g+=1){let _=0;n.isDark(p,g)&&(_+=1),n.isDark(p+1,g)&&(_+=1),n.isDark(p,g+1)&&(_+=1),n.isDark(p+1,g+1)&&(_+=1),(_==0||_==4)&&(d+=3)}for(let p=0;p<t;p+=1)for(let g=0;g<t-6;g+=1)n.isDark(p,g)&&!n.isDark(p,g+1)&&n.isDark(p,g+2)&&n.isDark(p,g+3)&&n.isDark(p,g+4)&&!n.isDark(p,g+5)&&n.isDark(p,g+6)&&(d+=40);for(let p=0;p<t;p+=1)for(let g=0;g<t-6;g+=1)n.isDark(g,p)&&!n.isDark(g+1,p)&&n.isDark(g+2,p)&&n.isDark(g+3,p)&&n.isDark(g+4,p)&&!n.isDark(g+5,p)&&n.isDark(g+6,p)&&(d+=40);let y=0;for(let p=0;p<t;p+=1)for(let g=0;g<t;g+=1)n.isDark(g,p)&&(y+=1);let m=Math.abs(100*y/t/t-50)/5;return d+=m*10,d},i}(),H=function(){let e=new Array(256),c=new Array(256);for(let r=0;r<8;r+=1)e[r]=1<<r;for(let r=8;r<256;r+=1)e[r]=e[r-4]^e[r-5]^e[r-6]^e[r-8];for(let r=0;r<255;r+=1)c[e[r]]=r;let l={};return l.glog=function(r){if(r<1)throw"glog("+r+")";return c[r]},l.gexp=function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return e[r]},l}(),J=function(e,c){if(typeof e.length>"u")throw e.length+"/"+c;let l=function(){let i=0;for(;i<e.length&&e[i]==0;)i+=1;let h=new Array(e.length-i+c);for(let n=0;n<e.length-i;n+=1)h[n]=e[n+i];return h}(),r={};return r.getAt=function(i){return l[i]},r.getLength=function(){return l.length},r.multiply=function(i){let h=new Array(r.getLength()+i.getLength()-1);for(let n=0;n<r.getLength();n+=1)for(let t=0;t<i.getLength();t+=1)h[n+t]^=H.gexp(H.glog(r.getAt(n))+H.glog(i.getAt(t)));return J(h,0)},r.mod=function(i){if(r.getLength()-i.getLength()<0)return r;let h=H.glog(r.getAt(0))-H.glog(i.getAt(0)),n=new Array(r.getLength());for(let t=0;t<r.getLength();t+=1)n[t]=r.getAt(t);for(let t=0;t<i.getLength();t+=1)n[t]^=H.gexp(H.glog(i.getAt(t))+h);return J(n,0).mod(i)},r},tt=function(){let e=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],c=function(i,h){let n={};return n.totalCount=i,n.dataCount=h,n},l={},r=function(i,h){switch(h){case Q.L:return e[(i-1)*4+0];case Q.M:return e[(i-1)*4+1];case Q.Q:return e[(i-1)*4+2];case Q.H:return e[(i-1)*4+3];default:return}};return l.getRSBlocks=function(i,h){let n=r(i,h);if(typeof n>"u")throw"bad rs block @ typeNumber:"+i+"/errorCorrectionLevel:"+h;let t=n.length/3,d=[];for(let y=0;y<t;y+=1){let m=n[y*3+0],p=n[y*3+1],g=n[y*3+2];for(let _=0;_<m;_+=1)d.push(c(p,g))}return d},l}(),et=function(){let e=[],c=0,l={};return l.getBuffer=function(){return e},l.getAt=function(r){let i=Math.floor(r/8);return(e[i]>>>7-r%8&1)==1},l.put=function(r,i){for(let h=0;h<i;h+=1)l.putBit((r>>>i-h-1&1)==1)},l.getLengthInBits=function(){return c},l.putBit=function(r){let i=Math.floor(c/8);e.length<=i&&e.push(0),r&&(e[i]|=128>>>c%8),c+=1},l},pt=function(e){let c=T.MODE_NUMBER,l=e,r={};r.getMode=function(){return c},r.getLength=function(n){return l.length},r.write=function(n){let t=l,d=0;for(;d+2<t.length;)n.put(i(t.substring(d,d+3)),10),d+=3;d<t.length&&(t.length-d==1?n.put(i(t.substring(d,d+1)),4):t.length-d==2&&n.put(i(t.substring(d,d+2)),7))};let i=function(n){let t=0;for(let d=0;d<n.length;d+=1)t=t*10+h(n.charAt(d));return t},h=function(n){if("0"<=n&&n<="9")return n.charCodeAt(0)-48;throw"illegal char :"+n};return r},wt=function(e){let c=T.MODE_ALPHA_NUM,l=e,r={};r.getMode=function(){return c},r.getLength=function(h){return l.length},r.write=function(h){let n=l,t=0;for(;t+1<n.length;)h.put(i(n.charAt(t))*45+i(n.charAt(t+1)),11),t+=2;t<n.length&&h.put(i(n.charAt(t)),6)};let i=function(h){if("0"<=h&&h<="9")return h.charCodeAt(0)-48;if("A"<=h&&h<="Z")return h.charCodeAt(0)-65+10;switch(h){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+h}};return r},yt=function(e){let c=T.MODE_8BIT_BYTE,l=e,r=K.stringToBytes(e),i={};return i.getMode=function(){return c},i.getLength=function(h){return r.length},i.write=function(h){for(let n=0;n<r.length;n+=1)h.put(r[n],8)},i},mt=function(e){let c=T.MODE_KANJI,l=e,r=K.stringToBytes;(function(n,t){let d=r(n);if(d.length!=2||(d[0]<<8|d[1])!=t)throw"sjis not supported."})("\u53CB",38726);let i=r(e),h={};return h.getMode=function(){return c},h.getLength=function(n){return~~(i.length/2)},h.write=function(n){let t=i,d=0;for(;d+1<t.length;){let y=(255&t[d])<<8|255&t[d+1];if(33088<=y&&y<=40956)y-=33088;else if(57408<=y&&y<=60351)y-=49472;else throw"illegal char at "+(d+1)+"/"+y;y=(y>>>8&255)*192+(y&255),n.put(y,13),d+=2}if(d<t.length)throw"illegal char at "+(d+1)},h},nt=function(){let e=[],c={};return c.writeByte=function(l){e.push(l&255)},c.writeShort=function(l){c.writeByte(l),c.writeByte(l>>>8)},c.writeBytes=function(l,r,i){r=r||0,i=i||l.length;for(let h=0;h<i;h+=1)c.writeByte(l[h+r])},c.writeString=function(l){for(let r=0;r<l.length;r+=1)c.writeByte(l.charCodeAt(r))},c.toByteArray=function(){return e},c.toString=function(){let l="";l+="[";for(let r=0;r<e.length;r+=1)r>0&&(l+=","),l+=e[r];return l+="]",l},c},vt=function(){let e=0,c=0,l=0,r="",i={},h=function(t){r+=String.fromCharCode(n(t&63))},n=function(t){if(t<0)throw"n:"+t;if(t<26)return 65+t;if(t<52)return 97+(t-26);if(t<62)return 48+(t-52);if(t==62)return 43;if(t==63)return 47;throw"n:"+t};return i.writeByte=function(t){for(e=e<<8|t&255,c+=8,l+=1;c>=6;)h(e>>>c-6),c-=6},i.flush=function(){if(c>0&&(h(e<<6-c),e=0,c=0),l%3!=0){let t=3-l%3;for(let d=0;d<t;d+=1)r+="="}},i.toString=function(){return r},i},bt=function(e){let c=e,l=0,r=0,i=0,h={};h.read=function(){for(;i<8;){if(l>=c.length){if(i==0)return-1;throw"unexpected end of file./"+i}let d=c.charAt(l);if(l+=1,d=="=")return i=0,-1;if(d.match(/^\s$/))continue;r=r<<6|n(d.charCodeAt(0)),i+=6}let t=r>>>i-8&255;return i-=8,t};let n=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(t==43)return 62;if(t==47)return 63;throw"c:"+t};return h},xt=function(e,c){let l=e,r=c,i=new Array(e*c),h={};h.setPixel=function(y,m,p){i[m*l+y]=p},h.write=function(y){y.writeString("GIF87a"),y.writeShort(l),y.writeShort(r),y.writeByte(128),y.writeByte(0),y.writeByte(0),y.writeByte(0),y.writeByte(0),y.writeByte(0),y.writeByte(255),y.writeByte(255),y.writeByte(255),y.writeString(","),y.writeShort(0),y.writeShort(0),y.writeShort(l),y.writeShort(r),y.writeByte(0);let m=2,p=t(m);y.writeByte(m);let g=0;for(;p.length-g>255;)y.writeByte(255),y.writeBytes(p,g,255),g+=255;y.writeByte(p.length-g),y.writeBytes(p,g,p.length-g),y.writeByte(0),y.writeString(";")};let n=function(y){let m=y,p=0,g=0,_={};return _.write=function(N,E){if(N>>>E)throw"length over";for(;p+E>=8;)m.writeByte(255&(N<<p|g)),E-=8-p,N>>>=8-p,g=0,p=0;g=N<<p|g,p=p+E},_.flush=function(){p>0&&m.writeByte(g)},_},t=function(y){let m=1<<y,p=(1<<y)+1,g=y+1,_=d();for(let R=0;R<m;R+=1)_.add(String.fromCharCode(R));_.add(String.fromCharCode(m)),_.add(String.fromCharCode(p));let N=nt(),E=n(N);E.write(m,g);let P=0,I=String.fromCharCode(i[P]);for(P+=1;P<i.length;){let R=String.fromCharCode(i[P]);P+=1,_.contains(I+R)?I=I+R:(E.write(_.indexOf(I),g),_.size()<4095&&(_.size()==1<<g&&(g+=1),_.add(I+R)),I=R)}return E.write(_.indexOf(I),g),E.write(p,g),E.flush(),N.toByteArray()},d=function(){let y={},m=0,p={};return p.add=function(g){if(p.contains(g))throw"dup key:"+g;y[g]=m,m+=1},p.size=function(){return m},p.indexOf=function(g){return y[g]},p.contains=function(g){return typeof y[g]<"u"},p};return h},At=function(e,c,l){let r=xt(e,c);for(let t=0;t<c;t+=1)for(let d=0;d<e;d+=1)r.setPixel(d,t,l(d,t));let i=nt();r.write(i);let h=vt(),n=i.toByteArray();for(let t=0;t<n.length;t+=1)h.writeByte(n[t]);return h.flush(),"data:image/gif;base64,"+h},rt=K,Tt=K.stringToBytes;var ut="feebark_v1",ot={},ct={get:function(e){try{return localStorage.getItem(e)}catch{return ot[e]||null}},set:function(e,c){try{localStorage.setItem(e,c)}catch{ot[e]=c}}};function k(e){return String(e??"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}function Z(e){return"\u20B9"+Math.round(e).toLocaleString("en-IN")}function _t(e){var c=parseFloat(e);return isNaN(c)||c<0?0:c}function q(e){return String(e).padStart(3,"0")}function V(){var e=new Date,c=function(l){return(l<10?"0":"")+l};return c(e.getDate())+"-"+c(e.getMonth()+1)+"-"+e.getFullYear()}function Mt(e){for(var c=4;c<=26;c++)try{var l=rt(c,"M");l.addData(e),l.make();for(var r=l.getModuleCount(),i="",h=0;h<r;h++)for(var n=0;n<r;n++)l.isDark(h,n)&&(i+="M"+n+" "+h+"h1v1h-1z");return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+r+" "+r+'" role="img" aria-label="UPI payment QR code"><rect width="'+r+'" height="'+r+'" fill="#ffffff"/><path d="'+i+'" fill="#111111"/></svg>'}catch{}return""}function it(e){return/^[\w.\-]{2,}@[a-zA-Z]{2,}/.test(String(e||"").trim())}var ft=["April","May","June","July","August","September","October","November","December","January","February","March"],A={school:"Demo Public School",upi:"demopublicschool@okhdfc",phone:"0141-4020000",seq:1,records:[],seeded:!1},st=[{student:"Aarav Sharma",cls:"6",roll:"12",month:"December",year:2026,amt:2500,status:"Paid"},{student:"Diya Verma",cls:"4",roll:"07",month:"December",year:2026,amt:1800,status:"Pending"},{student:"Kabir Singh",cls:"9",roll:"21",month:"November",year:2026,amt:3200,status:"Paid"}];function G(){ct.set(ut,JSON.stringify({school:A.school,upi:A.upi,phone:A.phone,seq:A.seq,records:A.records,seeded:A.seeded}))}function Bt(){var e=ct.get(ut);if(!e){A.records=st.map(function(l,r){var i={};for(var h in l)i[h]=l[h];return i.id=1e3+r,i.no="FB-"+q(r+1),i.date=V(),i}),A.seq=st.length+1,A.seeded=!0,G();return}try{var c=JSON.parse(e);["school","upi","phone","seq","records","seeded"].forEach(function(l){c[l]!==void 0&&(A[l]=c[l])})}catch{}}var x=function(e){return document.getElementById(e)},Ct=x("receipt"),at=x("msg");function Y(e,c){at.textContent=e,at.className="msg"+(c?" err":"")}function lt(){return{school:x("sName").value.trim(),upi:x("sUpi").value.trim(),phone:x("sPhone").value.trim(),student:x("stName").value.trim(),roll:x("stRoll").value.trim(),cls:x("stClass").value,month:x("feeMonth").value,year:x("feeYear").value||String(new Date().getFullYear()),amt:_t(x("amt").value),status:x("payStatus").value}}function Dt(e){var c="Fee "+e.month+" "+e.year+(e.student?" "+e.student:"");return"upi://pay?pa="+e.upi+"&pn="+encodeURIComponent(e.school||"School")+"&am="+e.amt+"&tn="+encodeURIComponent(c)+"&cu=INR"}function O(){var e=lt(),c="";if(it(e.upi)&&e.amt>0){var l=Mt(Dt(e));c=l||'<div class="qr-empty">QR ban nahi paya \u2014 amount kam karo.</div>'}else c='<div class="qr-empty">UPI ID aur amount daalte hi<br>payment QR banega.</div>';var r=e.status==="Paid";Ct.innerHTML='<div class="rc-head"><h3>'+k(e.school||"Your School")+"</h3>"+(e.phone?"<p>Phone: "+k(e.phone)+" \xB7 Fee Receipt</p>":"<p>Fee Receipt</p>")+'</div><div class="rc-title">FEE RECEIPT</div><div class="rc-meta"><span>Receipt <b>FB-'+q(A.seq)+"</b></span><span>"+V()+'</span></div><div class="rc-grid"><div><span>Student</span>'+k(e.student||"\u2014")+"</div><div><span>Class</span>"+k(e.cls)+(e.roll?" \xB7 Roll "+k(e.roll):"")+"</div><div><span>Fee month</span>"+k(e.month)+" "+k(e.year)+"</div><div><span>School UPI</span>"+k(e.upi||"\u2014")+'</div></div><div class="rc-amt"><div><div class="lbl">Amount</div><div class="val">'+Z(e.amt)+'</div></div><span class="stamp '+(r?"stamp-paid":"stamp-pending")+'">'+(r?"PAID":"PENDING")+'</span></div><div class="qr-wrap"><div class="qr-box">'+c+'</div><div class="qr-cap">'+(r?"Payment ho gaya \u2014 dhanyavaad!":"Scan karo aur fee bharo (UPI)")+"</div>"+(it(e.upi)?'<div class="upi-id">'+k(e.upi)+"</div>":"")+'</div><div class="rc-foot"><span>Thank you!</span><span>Authorised sign: ____________</span></div>'}function $(){var e=0,c=0;A.records.forEach(function(r){r.status==="Paid"?e+=r.amt:c+=r.amt}),x("stCollected").textContent=Z(e),x("stPending").textContent=Z(c),x("stCount").textContent=A.records.length;var l=x("records");if(!A.records.length){l.innerHTML='<p class="empty">Abhi koi record nahi hai.</p>';return}l.innerHTML=A.records.slice().reverse().map(function(r){var i=r.status==="Paid";return'<div class="rec"><div class="who"><b>'+k(r.student)+" \xB7 "+Z(r.amt)+"</b><span>"+k(r.no)+" \xB7 Class "+k(r.cls)+" \xB7 "+k(r.month)+" "+k(r.year)+'</span></div><span class="pill '+(i?"pill-paid":"pill-pending")+'">'+k(r.status)+'</span><button class="btn mini" data-open="'+r.id+'" type="button">Open</button><button class="btn mini" data-delrec="'+r.id+'" type="button">Delete</button></div>'}).join("")}["sName","sUpi","sPhone"].forEach(function(e){x(e).addEventListener("input",function(){A.school=x("sName").value,A.upi=x("sUpi").value,A.phone=x("sPhone").value,G(),O()})});["stName","stRoll","amt"].forEach(function(e){x(e).addEventListener("input",O)});["stClass","feeMonth","feeYear","payStatus"].forEach(function(e){x(e).addEventListener("change",O),e==="feeYear"&&x(e).addEventListener("input",O)});x("saveBtn").addEventListener("click",function(){var e=lt();if(!e.student){Y("Student ka naam likho.",!0);return}if(e.amt<=0){Y("Fee amount daalo (\u20B90 se upar).",!0);return}A.records.push({id:Date.now(),no:"FB-"+q(A.seq),date:V(),student:e.student,cls:e.cls,roll:e.roll,month:e.month,year:e.year,amt:e.amt,status:e.status}),A.seq++,G(),O(),$(),Y("Record save ho gaya \u2014 FB-"+q(A.seq-1)+".")});x("newBtn").addEventListener("click",function(){x("stName").value="",x("stRoll").value="",x("amt").value="",x("payStatus").value="Pending",O(),Y("Nayi receipt. Agla no. FB-"+q(A.seq)+" hoga.")});x("records").addEventListener("click",function(e){var c=e.target.closest("[data-open]"),l=e.target.closest("[data-delrec]");if(c){var r=A.records.filter(function(i){return i.id==c.dataset.open})[0];if(!r)return;x("stName").value=r.student,x("stRoll").value=r.roll||"",x("stClass").value=r.cls,x("feeMonth").value=r.month,x("feeYear").value=r.year,x("amt").value=r.amt,x("payStatus").value=r.status,O(),Y("Receipt "+r.no+" khul gayi.")}l&&(A.records=A.records.filter(function(i){return i.id!=l.dataset.delrec}),G(),$(),Y("Record delete ho gaya."))});x("printBtn").addEventListener("click",function(){window.print()});x("resetBtn").addEventListener("click",function(){A.records=[],A.seq=1,A.seeded=!0,G(),O(),$(),Y("Demo reset ho gaya.")});Bt();x("feeMonth").innerHTML=ft.map(function(e){return'<option value="'+e+'">'+e+"</option>"}).join("");x("feeMonth").value=ft[new Date().getMonth()>2?new Date().getMonth()-3:new Date().getMonth()+9]||"December";x("feeYear").value=new Date().getFullYear();x("sName").value=A.school;x("sUpi").value=A.upi;x("sPhone").value=A.phone;O();$();})();
+</script>
+</body>
+</html>

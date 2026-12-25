@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DreamHome Properties — Real Estate Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#f6f8f5;color:#17301f}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#17301f;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:rgba(246,248,245,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:22px}.logo span{color:#1d7a44}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:#1d7a44;color:#fff;padding:13px 26px;border-radius:999px;font-weight:700}
+.hero{position:relative;padding:70px 5vw 90px;color:#fff;background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,35,18,.88),rgba(10,35,18,.4))}
+.hero .in{position:relative;max-width:640px}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.03}
+.hero p{color:#cfe6d4;margin:16px 0 26px;font-size:17px}
+.search{background:#fff;color:#17301f;border-radius:18px;padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.search label{font-size:12px;font-weight:700;color:#5b7260;display:block}
+.search select{border:1.5px solid #d9e5dc;border-radius:10px;padding:11px;font-size:15px;background:#fff}
+section{padding:48px 5vw}
+h2{font-size:clamp(26px,4vw,40px)} .sub{color:#64755f;margin:8px 0 26px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.fbtn{border:1.5px solid #cfe0d3;background:#fff;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+.fbtn.on{background:#17301f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.prop{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(23,48,31,.08)}
+.prop img{width:100%;height:210px;object-fit:cover}
+.prop .in{padding:18px}.prop .badge{display:inline-block;background:#e6f4ea;color:#1d7a44;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.prop h3{margin:10px 0 4px;font-size:19px}.prop .loc{color:#71836d;font-size:14px}
+.feats{display:flex;gap:14px;color:#54655a;font-size:14px;margin:12px 0}
+.prop .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef3ee;padding-top:14px}
+.prop .price{font-size:21px;font-weight:800}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.why .w{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(23,48,31,.06)}
+.why .ic{font-size:28px}.why h3{margin:10px 0 6px}.why p{color:#64755f;font-size:14px;line-height:1.6}
+.cta{background:#17301f;color:#fff;border-radius:28px;padding:42px;text-align:center;margin:0 5vw 56px}
+.cta p{color:#bcd6c2;margin:12px 0 24px}
+footer{text-align:center;color:#7d8f7b;padding:26px;font-size:14px}
+@media(max-width:720px){nav{display:none}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<header><div class="logo">🏠 Dream<span>Home</span></div><nav><a href="#props">Properties</a><a href="#why">Kyun Hum?</a><a href="#">Contact</a></nav><a class="btn" href="#props">Ghar Dekho</a></header>
+<section class="hero"><div class="in"><h1>Apna ghar,<br>apna sapna.</h1>
+<p>Sheher ke best locations par ready-to-move flats aur plots. Site visit bilkul free — chai hamari taraf se!</p>
+<div class="search"><div><label>City</label><select id="city"><option>Sab Cities</option><option>Indore</option><option>Bhopal</option><option>Jaipur</option></select></div>
+<div><label>Budget</label><select id="budget"><option>Sab Budget</option><option>₹30 Lakh tak</option><option>₹30–60 Lakh</option><option>₹60 Lakh+</option></select></div>
+<button class="btn" onclick="doSearch()">Search Karo 🔍</button></div></div></section>
+<section id="props"><h2>Featured Properties</h2><p class="sub" id="countTxt">Saari properties dikh rahi hain</p>
+<div class="filters"><button class="fbtn on" data-f="all">Sab</button><button class="fbtn" data-f="flat">Flats</button><button class="fbtn" data-f="house">Independent House</button><button class="fbtn" data-f="plot">Plots</button></div>
+<div class="grid" id="grid"></div></section>
+<section id="why" style="padding-top:0"><h2>Kyun DreamHome?</h2><p class="sub">15 saal se sheher ka bharosa.</p>
+<div class="why">
+<div class="w"><div class="ic">🛡️</div><h3>Verified Papers</h3><p>Har property ke documents hum legally verify karte hain — registry tak poora support.</p></div>
+<div class="w"><div class="ic">🏦</div><h3>Home Loan Help</h3><p>SBI, HDFC, ICICI sab banks ke saath tie-up — loan approval mein free madad.</p></div>
+<div class="w"><div class="ic">🚗</div><h3>Free Site Visit</h3><p>Roz subah-shaam free site visits. Ghar pasand aaye tabhi aage badho.</p></div>
+<div class="w"><div class="ic">🤝</div><h3>No Hidden Charges</h3><p>Brokerage pehle hi clear bata dete hain. Jo price dikhe, wahi final.</p></div>
+</div></section>
+<div class="cta"><h2>Site visit book karo ☕</h2><p>Call karo ya WhatsApp karo — hum aapko location aur time bhej denge.</p><a class="btn" href="#">📞 Call Karo</a> <a class="btn" href="#" style="background:#fff;color:#17301f">WhatsApp Karo</a></div>
+<footer>© DreamHome Properties · RERA Registered · 15 saal ka bharosa</footer>
+<script>
+const props=[
+{n:"Sunrise Residency 3BHK",t:"flat",city:"Indore",loc:"Vijay Nagar, Indore",p:"₹58 Lakh",b:"mid",bed:"3 BHK",area:"1450 sq.ft",img:"photo-1512917774080-9991f1c4c750"},
+{n:"Green View Villa",t:"house",city:"Jaipur",loc:"Malviya Nagar, Jaipur",p:"₹1.2 Crore",b:"high",bed:"4 BHK + Garden",area:"2400 sq.ft",img:"photo-1600596542815-ffad4c1539a9"},
+{n:"Compact 2BHK Flat",t:"flat",city:"Bhopal",loc:"Arera Colony, Bhopal",p:"₹32 Lakh",b:"low",bed:"2 BHK",area:"950 sq.ft",img:"photo-1502672260266-1c1ef2d93688"},
+{n:"Modern Duplex House",t:"house",city:"Indore",loc:"Scheme 140, Indore",p:"₹85 Lakh",b:"high",bed:"4 BHK",area:"2100 sq.ft",img:"photo-1600585154340-be6161a56a0c"},
+{n:"Residential Plot 1200 sq.ft",t:"plot",city:"Bhopal",loc:"Gulmohar Colony, Bhopal",p:"₹28 Lakh",b:"low",bed:"East Facing",area:"1200 sq.ft",img:"photo-1500382017468-9049fed747ef"},
+{n:"Lake View 3BHK",t:"flat",city:"Bhopal",loc:"Shahpura, Bhopal",p:"₹52 Lakh",b:"mid",bed:"3 BHK",area:"1380 sq.ft",img:"photo-1600607687939-ce8a6c25118c"}];
+function render(f,b,city){
+ const list=props.filter(p=>(f==='all'||p.t===f)&&(b==='all'||p.b===b)&&(city==='Sab Cities'||p.city===city));
+ document.getElementById('countTxt').textContent=list.length+' properties milin';
+ document.getElementById('grid').innerHTML=list.length?list.map(p=>
+ `<div class="prop"><img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=900&q=80" alt="${p.n}"><div class="in"><span class="badge">${p.t==='flat'?'FLAT':p.t==='house'?'HOUSE':'PLOT'} · READY</span><h3>${p.n}</h3><div class="loc">📍 ${p.loc}</div><div class="feats"><span>🛏️ ${p.bed}</span><span>📐 ${p.area}</span></div><div class="row"><div class="price">${p.p}</div><a class="btn" style="padding:10px 20px" href="#">Visit Karo</a></div></div></div>`).join('')
+ :'<p style="color:#71836d;padding:20px">Is filter mein koi property nahi mili. Budget badal kar dekho.</p>';}
+let curF='all',curB='all',curCity='Sab Cities';
+document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');curF=b.dataset.f;render(curF,curB,curCity);}));
+function doSearch(){curCity=document.getElementById('city').value;const bv=document.getElementById('budget').value;
+curB=bv==='₹30 Lakh tak'?'low':bv==='₹30–60 Lakh'?'mid':bv==='₹60 Lakh+'?'high':'all';render(curF,curB,curCity);
+document.getElementById('props').scrollIntoView({behavior:'smooth'});}
+render('all','all','Sab Cities');
+</script></body></html>
