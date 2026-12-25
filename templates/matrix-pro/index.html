@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATRIX PRO — Dot-Matrix Web Component Website Template</title>
+<meta name="description" content="Zero-dependency 60 FPS hardware dot-matrix UI template: Shadow DOM web components, 3-phase Obsidian/Dusk/Ceramic choreography, LED canvas icons.">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#07070d;color:#eceef8;min-height:100vh;transition:color .6s;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;
+ background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px);background-size:15px 15px;z-index:0}
+body.light{color:#23201a}
+body.light:before{background-image:radial-gradient(rgba(60,45,10,.20) 1.2px,transparent 1.3px)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+.back{position:fixed;top:12px;left:12px;z-index:40;background:#eceef8;color:#111;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:900;letter-spacing:.14em;font-size:19px}
+.logo span{color:#8b93ff}
+.hintbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:inherit;padding:10px 18px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;font-family:ui-monospace,monospace}
+body.light .hintbtn{background:#fff;border-color:#d8cdb0}
+.hero{text-align:center;padding:34px 0 10px}
+.eyebrow{letter-spacing:.4em;font-size:11px;color:#8b93ff;font-weight:700}
+body.light .eyebrow{color:#8a6a14}
+.hero h1{font-size:clamp(36px,7vw,76px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 6px;font-weight:900}
+.hero h1 .grad{background:linear-gradient(100deg,#8b93ff,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:14px auto 0;line-height:1.7;opacity:.75;font-size:16px}
+#heroIcon{display:block;margin:22px auto 0}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;background:#5b6cff;color:#fff;padding:14px 28px;border-radius:999px;font-weight:800}
+.btn.wa{background:#22c55e;color:#052e16}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:inherit}
+body.light .btn.ghost{background:#fff;border-color:#d8cdb0}
+section{padding:44px 0 4px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 26px}
+.sec-head .no{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.3em;color:#8b93ff;font-weight:700}
+.sec-head h2{font-size:clamp(26px,4.5vw,42px);letter-spacing:-.02em;margin:8px 0 8px}
+.sec-head p{opacity:.72;line-height:1.65}
+.panelbox{max-width:640px;margin:16px auto 0;text-align:center;font-family:ui-monospace,monospace;font-size:14px;line-height:1.7;opacity:.85;min-height:28px}
+.compgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.compnote{font-size:13px;opacity:.7;text-align:center;margin-top:10px;font-family:ui-monospace,monospace}
+.bookout{text-align:center;font-family:ui-monospace,monospace;font-weight:800;font-size:18px;margin:18px 0 14px;color:#8b93ff}
+body.light .bookout{color:#8a6a14}
+.center{display:flex;justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:24px;background:rgba(255,255,255,.05);backdrop-filter:blur(6px)}
+body.light .step{background:#fffdf6;border-color:#ddd3ba}
+.step b{color:#8b93ff}
+body.light .step b{color:#8a6a14}
+.step h3{margin:8px 0 6px;font-size:17px}.step p{opacity:.72;font-size:14px;line-height:1.65}
+.cta{text-align:center;border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:40px 28px;margin:56px 0 14px;background:rgba(255,255,255,.05)}
+body.light .cta{background:#fffdf6;border-color:#ddd3ba}
+.cta h2{font-size:clamp(24px,4vw,38px);margin-bottom:10px}
+.cta p{opacity:.72;max-width:560px;margin:0 auto 24px;line-height:1.7}
+footer{text-align:center;font-size:12.5px;opacity:.6;padding:26px 0 34px;line-height:1.9;font-family:ui-monospace,monospace}
+kbd{background:rgba(127,127,127,.25);border:1px solid rgba(127,127,127,.4);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12px}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<div class="wrap">
+<header>
+<div class="logo">MATRIX<span>•••</span>PRO</div>
+<button class="hintbtn" id="paletteBtn">⌘ Command Palette</button>
+</header>
+
+<div class="hero">
+<div class="eyebrow">HARDWARE DOT-MATRIX · WEB COMPONENTS · ZERO DEPENDENCIES</div>
+<h1>Ye website nahi,<br><span class="grad">ek machine hai.</span></h1>
+<p>60 FPS Canvas physics, Shadow DOM components aur 3-phase Obsidian → Dusk → Ceramic choreography. Neeche har control asli chal raha hai — kisi par bhi click karke dekho, poora page ka mahaul badlega.</p>
+<canvas id="heroIcon" width="180" height="180"></canvas>
+<div class="ctas">
+<button class="btn ghost" id="heroPalette">⌘K dabao — Command Palette</button>
+<a class="btn wa" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20MATRIX%20PRO%20website%20template%20chahiye" target="_blank" rel="noopener">💬 WhatsApp par Order Karo</a>
+</div></div>
+
+<section>
+<div class="sec-head"><div class="no">01 · NAVIGATION</div><h2>Floating Tab Bar</h2><p>Neeche wale dock par kisi bhi tab par click karo — lens Dusk comet ki tarah udta hua pahunchega, icon particles mein bikhar kar wapas judega.</p></div>
+<dot-floating-dock id="dock"></dot-floating-dock>
+<div class="panelbox" id="dockPanel">⌂ Home — Dashboard overview yahan dikhega.</div>
+</section>
+
+<section>
+<div class="compgrid">
+<div>
+<div class="sec-head" style="margin-bottom:14px"><div class="no">02 · SHARE</div><h2 style="font-size:28px">Morphing Split Pill</h2></div>
+<div class="center"><dot-split-action></dot-split-action></div>
+<p class="compnote">// Share dabao → options khulenge → choose karo → Ceramic confirmation</p>
+</div>
+<div>
+<div class="sec-head" style="margin-bottom:14px"><div class="no">04 · CONTEXT</div><h2 style="font-size:28px">Radial Context Dial</h2></div>
+<dot-radial-menu></dot-radial-menu>
+<p class="compnote">// 24 ticks wala dial — Pin / Edit / Delete / Share</p>
+</div>
+</div></section>
+
+<section>
+<div class="sec-head"><div class="no">03 · SEARCH & COMMANDS</div><h2>Command Palette</h2><p>Type karke filter karo, ↑↓ se chuno, <kbd>Enter</kbd> dabao. "Toggle Ceramic Mode" chalao — poora page safed ho jayega. Shortcut: <kbd>Ctrl</kbd>+<kbd>K</kbd></p></div>
+<dot-command-palette id="palette"></dot-command-palette>
+</section>
+
+<section>
+<div class="sec-head"><div class="no">05 · TIME PICKER + 06 · STATUS</div><h2>Drum Picker & Toast Island</h2><p>Drum ghuma kar time set karo (AM par page Ceramic ho jayega), phir Confirm dabao — upar LED island payment verify karega.</p></div>
+<div class="compgrid">
+<div><dot-drum-picker id="drums"></dot-drum-picker><div class="bookout">⏰ Selected time: <span id="timeOut">10:30 AM</span></div>
+<div class="center"><button class="btn" id="confirmBtn">✓ Confirm Booking</button></div></div>
+<div><dot-toast-island id="toast"></dot-toast-island><p class="compnote">// 38 LED dots · Upload / Deploy / Payment / Alert modes</p></div>
+</div></section>
+
+<section>
+<div class="sec-head"><div class="no">SYSTEM</div><h2>Andar kaam kya ho raha hai?</h2></div>
+<div class="steps">
+<div class="step"><b>pos3()</b><h3>3-Act Choreography</h3><p>Har animation 3 hisso mein: fast launch, beech mein slow Dusk hold, phir crisp snap. <code>duskBell()</code> violet-coral chamak deta hai, <code>dayCurve()</code> uske baad hi Ceramic laata hai — beech mein keechad-grey kabhi nahi.</p></div>
+<div class="step"><b>&lt;dot-…&gt;</b><h3>Shadow DOM Components</h3><p>Har control apna alag custom element hai — <code>&lt;dot-command-palette&gt;</code>, <code>&lt;dot-drum-picker&gt;</code>… Style andar band, bahar ki site ko koi clash nahi. Ek script import, kahin bhi use karo.</p></div>
+<div class="step"><b>mood&nbsp;event</b><h3>Poora Page Sync</h3><p>Har component <code>mood</code> event bhejta hai (<code>{day, dusk, danger}</code>) — page background, glow sab lockstep mein badalta hai. LED icons Canvas par 3 passes (halo + body + core) mein bante hain.</p></div>
+</div></section>
+
+<div class="cta"><h2>Ye style aapke product par lagega? 🎛️</h2>
+<p>Tech startup, AI tool, gaming ya modern dashboard — MATRIX PRO wahi premium hardware feel dega. Naam, logo, rang sab aapka apna. Code zero-dependency hai, kahin bhi chalega.</p>
+<a class="btn wa" href="https://wa.me/918829924189?text=Hi!%20Mujhe%20MATRIX%20PRO%20website%20template%20apne%20business%20ke%20liye%20chahiye" target="_blank" rel="noopener">💬 WhatsApp: 88299-24189 par Order Karo</a></div>
+
+<footer>MATRIX PRO template · 6 Web Components · 60 FPS · Zero dependencies<br>
+Design system inspired by ZeroWing's MATRIX kit (zerowing.in) — code hamara apna original hai, master prompt spec ke formulas se banaya gaya<br>
+TemplateGallery · © 2026</footer>
+</div>
+
+<script type="module" src="./components/floating-dock.js"></script>
+<script type="module" src="./components/split-action.js"></script>
+<script type="module" src="./components/command-palette.js"></script>
+<script type="module" src="./components/radial-menu.js"></script>
+<script type="module" src="./components/drum-picker.js"></script>
+<script type="module" src="./components/toast-island.js"></script>
+<script type="module">
+import { MorphIcon } from './lib/dotui.js';
+
+/* ---- Studio backdrop: listen to mood events from inside Shadow DOM ---- */
+const NIGHT=[7,7,15], DUSK=[118,42,84], CERAMIC=[243,239,230], DANGER=[150,24,32];
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+document.addEventListener('mood',(e)=>{
+  const {day=0,dusk=0,danger=0}=e.detail||{};
+  let c=mix(NIGHT,DUSK,Math.min(1,dusk));
+  c=mix(c,CERAMIC,day);
+  if(danger>0) c=mix(c,DANGER,danger*0.6);
+  document.body.style.backgroundColor=`rgb(${c[0]},${c[1]},${c[2]})`;
+  document.body.classList.toggle('light',day>0.55);
+});
+
+/* ---- Hero LED icon: cycle glyphs with particle morphs ---- */
+const hero=new MorphIcon(document.getElementById('heroIcon'),{cell:21,color:'#8b93ff'});
+const glyphs=['spark','rocket','share','check','home'];let gi=0;
+hero.setGlyph(glyphs[0],false);
+setInterval(()=>{gi=(gi+1)%glyphs.length;hero.color=gi%2?'#ff8a5c':'#8b93ff';hero.setGlyph(glyphs[gi],true);},2600);
+
+/* ---- Dock panel ---- */
+const panels={
+  Home:'⌂ Home — Dashboard overview: aaj ke orders, sales aur live stats.',
+  Search:'⌕ Search — Commands aur content turant dhoondho.',
+  Inbox:'✉ Inbox — Customer messages aur enquiries yahan aayenge.',
+  AI:'✦ AI Assistant — Sawal poochho, turant jawab milega.',
+  Profile:'◉ Profile — Shop settings, photo, timing, rates.'
+};
+document.getElementById('dock').addEventListener('tabchange',(e)=>{
+  document.getElementById('dockPanel').textContent=panels[e.detail.label]||'';
+});
+
+/* ---- Command palette wiring ---- */
+const palette=document.getElementById('palette'), toast=document.getElementById('toast');
+palette.addEventListener('command',(e)=>{
+  const {id}=e.detail;
+  if(id==='deploy') toast.run('deploy');
+  if(id==='upload'||id==='doc') toast.run('upload');
+  if(id==='invite') toast.run('payment');
+  if(id==='whatsapp') window.open('https://wa.me/918829924189?text='+encodeURIComponent('Hi! Mujhe MATRIX PRO template chahiye'),'_blank');
+});
+const openPalette=()=>palette.focusInput();
+document.getElementById('paletteBtn').addEventListener('click',openPalette);
+document.getElementById('heroPalette').addEventListener('click',openPalette);
+document.addEventListener('keydown',(e)=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
+});
+
+/* ---- Drum picker -> booking confirm via toast island ---- */
+document.getElementById('drums').addEventListener('timechange',(e)=>{
+  document.getElementById('timeOut').textContent=e.detail.time;
+});
+document.getElementById('confirmBtn').addEventListener('click',()=>toast.run('payment'));
+</script>
+</body></html>
