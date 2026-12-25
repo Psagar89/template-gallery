@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shri Devnarayan Mandir — Temple Website Template</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#fff9f0;color:#40260f}
+a{text-decoration:none;color:inherit}
+.back{position:fixed;top:12px;left:12px;z-index:9;background:#7b1e1e;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.topbar{background:#7b1e1e;color:#ffe9c9;text-align:center;font-size:13.5px;padding:10px;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:#fffdf7;box-shadow:0 4px 20px rgba(123,30,30,.08);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:21px}.logo span{color:#e87d1e}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:#e87d1e;color:#fff;padding:13px 26px;border-radius:999px;font-weight:800}
+.hero{position:relative;padding:96px 5vw 110px;text-align:center;color:#fff;background:url('https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,15,0,.42),rgba(60,15,0,.78))}
+.hero .in{position:relative}
+.eyebrow{letter-spacing:.35em;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(36px,6.5vw,68px);margin:14px 0 8px;line-height:1.05}
+.hero h1 em{color:#ffb066;font-style:normal}
+.hero p{max-width:560px;margin:0 auto 24px;line-height:1.75;opacity:.94}
+.livepill{display:inline-flex;gap:9px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);padding:10px 20px;border-radius:999px;font-weight:700;font-size:14.5px;margin-bottom:26px}
+.livepill i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+section{padding:46px 5vw}
+h2{font-size:clamp(26px,4vw,40px);text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:#97765a;margin-bottom:26px}
+.days{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.day{border:1.5px solid #f0d5b8;background:#fff;padding:10px 17px;border-radius:999px;font-weight:700;cursor:pointer}
+.day.on{background:#7b1e1e;color:#fff;border-color:#7b1e1e}
+.day.today{outline:2px dashed #e87d1e;outline-offset:2px}
+.tcard{max-width:640px;margin:0 auto;background:#fff;border:1px solid #f3e2c8;border-radius:24px;padding:26px;box-shadow:0 12px 30px rgba(123,30,30,.08)}
+.trow{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px dashed #eed9bd;font-size:15.5px}
+.trow:last-child{border-bottom:0}
+.trow b{color:#7b1e1e}
+.aarti{max-width:760px;margin:0 auto;background:linear-gradient(135deg,#7b1e1e,#a8321c);color:#ffe9c9;border-radius:26px;padding:30px;text-align:center}
+.aarti h3{font-size:22px;margin-bottom:8px}
+#nextAarti{font-size:clamp(18px,3vw,24px);font-weight:800;color:#ffb066}
+.aarti p{opacity:.85;font-size:14px;line-height:1.7;margin-top:8px}
+.fests{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.fest{background:#fff;border:1px solid #f3e2c8;border-radius:20px;padding:22px;text-align:center}
+.fest .ic{font-size:30px}.fest h3{margin:10px 0 4px;font-size:17px}.fest p{color:#97765a;font-size:13.5px;line-height:1.6}
+.daanbox{max-width:680px;margin:0 auto;background:#fff;border:1px solid #f3e2c8;border-radius:26px;padding:28px;text-align:center}
+.amts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 20px}
+.amt{border:1.5px solid #e87d1e;background:#fff8ee;color:#9a4d08;padding:11px 22px;border-radius:999px;font-weight:800;cursor:pointer;font-size:16px}
+.amt.on{background:#e87d1e;color:#fff}
+.daanbox input{width:100%;max-width:420px;padding:13px;border:1.5px solid #eed9bd;border-radius:14px;font-size:16px;margin-bottom:16px;display:block;margin-left:auto;margin-right:auto}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.gallery figure{border-radius:20px;overflow:hidden;position:relative}
+.gallery img{width:100%;height:260px;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:14px;bottom:12px;background:rgba(60,15,0,.75);color:#ffe9c9;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
+footer{text-align:center;color:#9a7a5c;padding:28px;font-size:14px;line-height:1.9}
+footer a{color:#e87d1e;font-weight:700}
+@media(max-width:720px){nav{display:none}}
+</style></head><body>
+<a class="back" href="../../index.html">← Template Gallery</a>
+<div class="topbar">🙏 <span id="topStatus">Darshan praatah 5 baje se</span> · Har din aarti · Prasad counter subah 8 se</div>
+<header><div class="logo">🛕 Shri <span>Devnarayan</span> Mandir</div><nav><a href="#timings">Darshan Samay</a><a href="#festivals">Tyohar</a><a href="#daan">Prasad / Daan</a></nav><a class="btn" href="#daan" style="padding:11px 22px">Daan Karo</a></header>
+<div class="hero"><div class="in"><div class="eyebrow">॥ श्री गणेशाय नमः ॥</div>
+<h1>Ghar baithe <em>darshan</em>,<br>mandir ki khushboo.</h1>
+<p>Roz ke darshan samay, aarti suchna, tyoharon ki jaankari aur prasad booking — sab ek jagah, apne phone par.</p>
+<div><span class="livepill"><i></i><span id="liveStatus">Aarti ki jaankari load ho rahi hai…</span></span></div>
+<a class="btn" href="#timings">Aaj Ke Darshan Samay ↓</a></div></div>
+
+<section id="timings"><h2>Darshan Samay 🕔</h2><p class="sub">Aaj ka din pehle se chuna hua hai — doosra din dekhne ke liye dabao</p>
+<div class="days" id="days"></div>
+<div class="tcard" id="tcard"></div>
+<div class="aarti" style="margin-top:22px"><h3>🔔 Agli Aarti</h3><div id="nextAarti">—</div><p id="aartiNote"></p></div></section>
+
+<section id="festivals" style="padding-top:0"><h2>Vaarshik Tyohar</h2><p class="sub">Saal bhar ki khushiyaan, ek calendar mein</p>
+<div class="fests">
+<div class="fest"><div class="ic">🌙</div><h3>Mahashivratri</h3><p>Phalgun maah · raat bhar jaagaran, maha-aarti</p></div>
+<div class="fest"><div class="ic">🏹</div><h3>Ram Navami</h3><p>Chaitra maah · dopahar 12 baje janm aarti</p></div>
+<div class="fest"><div class="ic">🪔</div><h3>Deepotsav</h3><p>Kartik Amavasya · 21,000 diye, Ganga ghat par</p></div>
+<div class="fest"><div class="ic">🌸</div><h3>Janmashtami</h3><p>Bhadrapad · aadhi raat janmotsav, phoolon ki barsaat</p></div>
+<div class="fest"><div class="ic">🙏</div><h3>Ekadashi Katha</h3><p>Har paksh ki Ekadashi · shaam 6 baje katha</p></div>
+<div class="fest"><div class="ic">🎡</div><h3>Navratri Mela</h3><p>Chaitra + Ashwin · 9 din garba aur bhandara</p></div>
+</div></section>
+
+<section id="daan" style="padding-top:0"><h2>Prasad & Daan 🙏</h2><p class="sub">Rashi chuno — WhatsApp par daan ki baat ho jayegi</p>
+<div class="daanbox">
+<input id="donor" placeholder="Aapka naam (jaise: Ramesh Gupta)">
+<div class="amts" id="amts">
+<button class="amt" data-v="51">₹51</button><button class="amt on" data-v="101">₹101</button><button class="amt" data-v="251">₹251</button><button class="amt" data-v="501">₹501</button><button class="amt" data-v="1101">₹1,101</button><button class="amt" data-v="5100">₹5,100 ⭐ Mahadaan</button>
+</div>
+<a class="btn" id="daanBtn" href="#" target="_blank" rel="noopener">🙏 ₹101 ka Daan — WhatsApp Par</a>
+<p style="color:#97765a;font-size:13px;margin-top:14px">Daan 80G ke tahat chhoot-yogya. Raseed WhatsApp par milegi.</p></div></section>
+
+<section style="padding-top:0"><h2>Mandir Jhalak</h2><p class="sub">Subah ki aarti se shaam ke diye tak</p>
+<div class="gallery">
+<figure><img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=80" alt="Ganga ghat aarti"><figcaption>🌅 Subah ki Aarti</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1615887023544-3a566f29d822?auto=format&fit=crop&w=1000&q=80" alt="Temple architecture"><figcaption>🛕 Mandir Parisar</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1000&q=80" alt="Diya lamps"><figcaption>🪔 Deep Daan</figcaption></figure>
+</div></section>
+
+<footer>Shri Devnarayan Mandir · Station Road, Purani Basti · Roz darshan subah 5 se raat 9:30<br>🙏 Jai Shri Krishna 🙏<br><a href="https://wa.me/918829924189?text=Hi!%20Mujhe%20Mandir%20(Temple)%20website%20template%20banwana%20hai" target="_blank" rel="noopener">Template order: WhatsApp 88299-24189</a></footer>
+<script>
+const WA='918829924189';
+const DAYS=['Ravivaar','Somvaar','Mangalvaar','Budhvaar','Guruvaar','Shukravaar','Shanivaar'];
+const normal=[['Mangala Darshan','4:30 AM'],['Subah Darshan','5:00 AM – 12:00 PM'],['Bhog Aarti','12:00 PM'],['Shaam Darshan','4:00 PM – 9:30 PM'],['Sandhya Aarti','7:00 PM'],['Shayan Darshan','8:30 PM – 9:30 PM']];
+const sunday=[['Mangala Darshan','4:30 AM'],['Subah Darshan','5:00 AM – 12:30 PM'],['Bhog Aarti','12:30 PM'],['Shaam Darshan','3:00 PM – 10:00 PM'],['Sandhya Aarti','7:30 PM'],['Shayan Darshan','9:00 PM – 10:00 PM']];
+const todayIdx=new Date().getDay();
+document.getElementById('days').innerHTML=DAYS.map((d,i)=>{
+ const jsIdx=i; /* DAYS[0]=Sunday matches getDay() */
+ return `<button class="day ${jsIdx===todayIdx?'on':''} ${jsIdx===todayIdx?'today':''}" data-i="${jsIdx}">${jsIdx===todayIdx?'Aaj · ':''}${d}</button>`;}).join('');
+function showDay(i){const rows=(i===0)?sunday:normal;
+ document.getElementById('tcard').innerHTML=`<h3 style="text-align:center;color:#7b1e1e;margin-bottom:8px">${DAYS[i]}${i===todayIdx?' (Aaj)':''} — Darshan Samay</h3>`+
+ rows.map(r=>`<div class="trow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');}
+document.getElementById('days').addEventListener('click',e=>{
+ if(!e.target.dataset.i)return;
+ document.querySelectorAll('.day').forEach(d=>d.classList.remove('on'));e.target.classList.add('on');
+ showDay(+e.target.dataset.i);});
+showDay(todayIdx);
+/* Next aarti calculator (local time) */
+const AARTIS=[['Mangala Aarti',4,30],['Bhog Aarti',12,0],['Sandhya Aarti',19,0],['Shayan Aarti',20,30]];
+function fmtT(h,m){const ap=h>=12?'PM':'AM';let hh=h%12;if(hh===0)hh=12;return hh+':'+String(m).padStart(2,'0')+' '+ap;}
+function nextAarti(){const now=new Date(),mins=now.getHours()*60+now.getMinutes();
+ for(const [n,h,m] of AARTIS){const t=h*60+m;
+   if(t>mins){const diff=t-mins;return {name:n,time:fmtT(h,m),inMin:diff,today:true};}
+   if(t===mins)return {name:n,time:fmtT(h,m),inMin:0,today:true};}
+ const [n,h,m]=AARTIS[0];return {name:n,time:fmtT(h,m),inMin:(1440-mins)+(h*60+m),today:false};}
+function renderAarti(){const a=nextAarti();
+ const when=a.today?('aaj '+a.time):('kal subah '+a.time);
+ let dur='';
+ if(a.inMin>=60)dur=Math.floor(a.inMin/60)+' ghante '+Math.round(a.inMin%60)+' minute mein';
+ else if(a.inMin>0)dur=a.inMin+' minute mein';else dur='Abhi chal rahi hai!';
+ document.getElementById('nextAarti').textContent='🔔 '+a.name+' — '+when;
+ document.getElementById('aartiNote').textContent=dur+' · Sabhi bhakton ka swagat hai, aarti mein haazir hona puny hai.';
+ document.getElementById('liveStatus').textContent=a.inMin===0?('Abhi '+a.name+' chal rahi hai 🔔'):('Agli aarti: '+a.name+' · '+when);
+ const openNow=nowOpen();
+ document.getElementById('topStatus').textContent=openNow?'🟢 Mandir abhi khula hai — darshan chal rahe hain':'🔴 Mandir abhi band hai — subah 5 baje khulega';}
+function nowOpen(){const n=new Date(),mins=n.getHours()*60+n.getMinutes();
+ return (mins>=270&&mins<720)||(mins>=960&&mins<1290);}
+renderAarti();setInterval(renderAarti,60000);
+/* Daan amount -> WhatsApp link */
+let amt=101;
+function updDaan(){const name=document.getElementById('donor').value.trim()||'Ek bhakt';
+ const txt=`Jai Shri Krishna! Main ${name}, mandir mein ₹${amt} ka daan karna chahta/chahti hun. Kripya jaankari dein.`;
+ const btn=document.getElementById('daanBtn');
+ btn.textContent='🙏 ₹'+amt.toLocaleString('en-IN')+' ka Daan — WhatsApp Par';
+ btn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);}
+document.getElementById('amts').addEventListener('click',e=>{
+ if(!e.target.dataset.v)return;
+ document.querySelectorAll('.amt').forEach(a=>a.classList.remove('on'));e.target.classList.add('on');
+ amt=+e.target.dataset.v;updDaan();});
+document.getElementById('donor').addEventListener('input',updDaan);
+updDaan();
+</script></body></html>
